@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El departamento de 2 ambientes · 7mo Sondeo de alquileres, Santa Fe 2026</title>
+<meta name="description" content="Una maqueta de un departamento de 2 ambientes para recorrer lo que respondieron 388 personas en el 7mo Sondeo de alquileres de la ciudad de Santa Fe: entrar, quedarse y salir de un alquiler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script defer src="datos.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="salto" href="#relato">Saltar al contenido</a>
+
+<header class="barra">
+  <p class="barra__rotulo">/ DATA ENCUENTRO /<span class="barra__ancho"> ALQUILERES 2026 /</span></p>
+  <nav class="etapas" aria-label="Etapas del recorrido">
+    <ol>
+      <li><a href="#entrar" data-desde="1" data-hasta="3"><span>Entrar</span><i aria-hidden="true"></i></a></li>
+      <li><a href="#quedarse" data-desde="3" data-hasta="8"><span>Quedarse</span><i aria-hidden="true"></i></a></li>
+      <li><a href="#salir" data-desde="8" data-hasta="9"><span>Salir</span><i aria-hidden="true"></i></a></li>
+    </ol>
+  </nav>
+  <p class="aviso">Prototipo de divulgación no oficial</p>
+</header>
+
+<main id="relato" class="relato">
+
+  <div class="escena" id="escena">
+    <div class="lienzo" id="lienzo" role="img" aria-label="Maqueta de un departamento de 2 ambientes que cambia con cada lámina. Todos los datos que muestra están escritos en el texto."></div>
+    <div class="escena__pie">
+      <button type="button" class="boton" id="ant" aria-label="Lámina anterior"><span aria-hidden="true">&larr;</span></button>
+      <div class="escena__texto">
+        <p class="contador" id="contador">lámina 01 de 10</p>
+        <p class="leyenda" id="leyenda" aria-hidden="true"></p>
+      </div>
+      <button type="button" class="boton" id="sig" aria-label="Lámina siguiente"><span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </div>
+
+  <div class="pasos">
+
+    <!-- 1 · Apertura -->
+    <section class="paso paso--apertura" id="apertura">
+      <div class="paso__in">
+        <p class="lam">Lámina 01 / 7mo Sondeo de alquileres / Santa Fe</p>
+        <h1>El departamento de 2&nbsp;ambientes</h1>
+        <p class="bajada"><span data-d="ficha.casos" data-dec="0">388</span> personas respondieron cómo es entrar, quedarse y salir de un alquiler en la ciudad de Santa Fe. Armamos lo que contaron adentro de una maqueta.</p>
+        <p>¿Por qué este departamento? Porque <strong><span data-d="vivienda.tipo.0.v">65,0</span>% de quienes respondieron alquila un departamento</strong>, y entre esos departamentos <strong><span data-d="vivienda.ambientesDepartamento.1.v">57,1</span>% tiene 2 ambientes</strong>. Además, <strong><span data-d="vivienda.hogar.0.v">37,4</span>% vive solo o sola</strong>.</p>
+        <p class="nota">Contexto del censo, no del sondeo: los hogares inquilinos de la ciudad pasaron de <span data-d="censo.hogaresInquilinos.2001" data-dec="0">12</span>% en 2001 a <span data-d="censo.hogaresInquilinos.2022" data-dec="0">23</span>% en 2022.</p>
+        <p class="nota nota--ficha"><span data-d="ficha.casos" data-dec="0">388</span> casos · muestra no probabilística · <span data-t="ficha.relevamiento">febrero a abril de 2026</span> · <a href="#ficha">ficha metodológica</a></p>
+        <p class="pista">Bajá con el scroll, o usá las flechas izquierda y derecha del teclado.</p>
+      </div>
+    </section>
+
+    <!-- 2 · Entrar: las tres trabas -->
+    <section class="paso" id="entrar">
+      <div class="paso__in">
+        <p class="lam">Lámina 02 / Entrar</p>
+        <h2>La puerta tiene tres trabas</h2>
+        <p class="dato"><strong class="cifra"><span data-d="problemas.principal.0.v">31,7</span>%</strong> <span class="dato__que">de quienes respondieron señaló las garantías requeridas como el principal problema para alquilar.</span></p>
+        <ul class="lista">
+          <li><strong><span data-d="problemas.principal.1.v">27,4</span>%</strong> señaló los precios.</li>
+          <li><strong><span data-d="problemas.principal.2.v">16,5</span>%</strong> señaló los requisitos en general y los abusos de inmobiliarias.</li>
+        </ul>
+        <p>Las garantías ya eran el primer problema en 2023. Y la puerta casi siempre la abre un intermediario: <strong><span data-d="vivienda.mediacion.0.v">60,4</span>% alquila a través de una inmobiliaria</strong>.</p>
+        <p class="nota">En la maqueta, el tamaño de cada traba acompaña su porcentaje.</p>
+      </div>
+    </section>
+
+    <!-- 3 · Qué se elige -->
+    <section class="paso" id="elegir">
+      <div class="paso__in">
+        <p class="lam">Lámina 03 / Entrar</p>
+        <h2>Antes que el precio, dónde queda</h2>
+        <p class="dato"><strong class="cifra"><span data-d="problemas.ubicacionMasCercania.v">55,1</span>%</strong> <span class="dato__que">prioriza dónde queda la vivienda al elegirla (elaboración propia sobre el reporte).</span></p>
+        <ul class="lista">
+          <li><strong><span data-d="problemas.prioridadAlElegir.0.v">28,5</span>%</strong> prioriza la zona o ubicación.</li>
+          <li><strong><span data-d="problemas.prioridadAlElegir.1.v">26,6</span>%</strong> prioriza la cercanía al trabajo, al estudio o a otras actividades.</li>
+          <li><strong><span data-d="problemas.prioridadAlElegir.2.v">16,3</span>%</strong> prioriza el precio.</li>
+        </ul>
+        <p>En 2023 era al revés: el precio era la prioridad de <span data-d="comparacion2023.2.y2023" data-dec="0">29</span>% y la cercanía, de <span data-d="comparacion2023.3.y2023">7,7</span>%.</p>
+        <p class="nota">Dato a confirmar con los autores: <span data-t="problemas.verificar">El texto del reporte dice cercanía 25,3% y precio 15%; el gráfico dice 26,6% y 16,3%. Acá van los valores del gráfico.</span></p>
+      </div>
+    </section>
+
+    <!-- 4 · Quedarse: la mitad o más -->
+    <section class="paso" id="quedarse">
+      <div class="paso__in">
+        <p class="lam">Lámina 04 / Quedarse</p>
+        <h2>Más de la mitad deja la mitad</h2>
+        <p class="dato"><strong class="cifra"><span data-d="pago.mitadOMas.v">53,6</span>%</strong> <span class="dato__que">de quienes respondieron destina al alquiler la mitad o más de sus ingresos (elaboración propia sobre el reporte).</span></p>
+        <p>En la maqueta, el piso entero son todas las personas que respondieron. La parte roja son las que dejan en el alquiler la mitad o más de lo que ganan.</p>
+        <p class="nota" data-t="pago.en2023">En 2023, más de la mitad de los inquilinos destinaba entre un tercio y la mitad de sus ingresos al alquiler. Hoy ese mismo grupo destina la mitad o más. (El reporte no publica el porcentaje exacto de 2023.)</p>
+      </div>
+    </section>
+
+    <!-- 4b · Tramos -->
+    <section class="paso" id="tramos">
+      <div class="paso__in">
+        <p class="lam">Lámina 05 / Quedarse</p>
+        <h2>El mismo piso, tramo por tramo</h2>
+        <p>Qué parte de sus ingresos destina al alquiler cada persona que respondió:</p>
+        <ul class="tramos">
+          <li><i style="background:#b41c20" aria-hidden="true"></i><span>Más de tres cuartas partes</span><strong><span data-d="pago.proporcionIngresos.5.v">10,6</span>%</strong></li>
+          <li><i style="background:#d8232a" aria-hidden="true"></i><span>Entre la mitad y tres cuartas partes</span><strong><span data-d="pago.proporcionIngresos.4.v">17,3</span>%</strong></li>
+          <li><i style="background:#e58a8c" aria-hidden="true"></i><span>La mitad</span><strong><span data-d="pago.proporcionIngresos.3.v">25,7</span>%</strong></li>
+          <li><i style="background:#b3e0e3" aria-hidden="true"></i><span>Entre un tercio y la mitad</span><strong><span data-d="pago.proporcionIngresos.2.v">30,4</span>%</strong></li>
+          <li><i style="background:#d9eff0" aria-hidden="true"></i><span>Menos de un tercio</span><strong><span data-d="pago.proporcionIngresos.1.v">12,5</span>%</strong></li>
+          <li><i style="background:#c3cece" aria-hidden="true"></i><span>No se hace cargo del pago</span><strong><span data-d="pago.proporcionIngresos.0.v">3,5</span>%</strong></li>
+        </ul>
+        <p><strong><span data-d="pago.masDeUnTercio.v">84,0</span>% destina al alquiler más de un tercio de sus ingresos</strong> (elaboración propia sobre el reporte). Un tercio es el umbral habitual para decir que una vivienda se puede pagar.</p>
+      </div>
+    </section>
+
+    <!-- 5 · Recortes -->
+    <section class="paso" id="recortes">
+      <div class="paso__in">
+        <p class="lam">Lámina 06 / Quedarse</p>
+        <h2>Lo que se apaga para poder pagar</h2>
+        <p class="dato"><strong class="cifra"><span data-d="pago.recorto.0.v">82,4</span>%</strong> <span class="dato__que">de quienes respondieron recortó otros gastos para poder pagar el alquiler.</span></p>
+        <p>Los recortes más mencionados (respuesta múltiple):</p>
+        <ul class="lista lista--frases">
+          <li>Ajustar el consumo en general: <strong>aprox. <span data-d="pago.recortes.items.0.v" data-dec="0">272</span> menciones</strong>. En la maqueta, el sofá, el sillón, la mesa baja y la planta.</li>
+          <li>Tarjeta de crédito: <strong>aprox. <span data-d="pago.recortes.items.1.v" data-dec="0">159</span> menciones</strong>. La tarjeta sobre la mesa.</li>
+          <li>Telefonía, internet y cable: <strong>aprox. <span data-d="pago.recortes.items.2.v" data-dec="0">80</span> menciones</strong>. La tele y el router.</li>
+        </ul>
+        <p class="nota">Cantidades aproximadas, leídas del eje del gráfico: el reporte no publica el número exacto. Sirven para ordenar, no para citar con precisión.</p>
+      </div>
+    </section>
+
+    <!-- 6 · Calendario -->
+    <section class="paso" id="calendario">
+      <div class="paso__in">
+        <p class="lam">Lámina 07 / Quedarse</p>
+        <h2>Menos años, más actualizaciones</h2>
+        <p class="dato"><strong class="cifra"><span data-d="contrato.plazo.3.v">63,3</span>%</strong> <span class="dato__que">de quienes respondieron tiene un contrato de 2 años.</span></p>
+        <p>En 2023 el plazo más frecuente era de <span data-t="comparacion2023.0.y2023">3 años</span>. En el calendario de la pared, dos años llenos y el tercero vacío.</p>
+        <p><strong><span data-d="contrato.actualizaCada4MesesOMenos.v">79,9</span>% actualiza el alquiler cada cuatro meses o menos</strong> (elaboración propia sobre el reporte: mensual, bimestral, trimestral y cuatrimestral). Las marcas rojas del calendario caen cada cuatro meses.</p>
+        <p><strong>A <span data-d="pago.vsFeb2025.0.v">73,2</span>% le resulta más difícil pagar el alquiler que en febrero de 2025.</strong></p>
+      </div>
+    </section>
+
+    <!-- 7 · La luz -->
+    <section class="paso" id="luz">
+      <div class="paso__in">
+        <p class="lam">Lámina 08 / Quedarse</p>
+        <h2>Y aun así, la luz sigue prendida</h2>
+        <p class="dato"><strong class="cifra"><span data-d="pago.ultimoPago.0.v">95,1</span>%</strong> <span class="dato__que">de quienes respondieron está al día con el alquiler.</span></p>
+        <ul class="lista">
+          <li><strong><span data-d="pago.ultimoPago.1.v">4,6</span>%</strong> debe hasta dos meses.</li>
+          <li><strong><span data-d="pago.ultimoPago.2.v">0,3</span>%</strong> debe más de dos meses.</li>
+        </ul>
+        <div class="cien" id="cien" role="img" aria-label="De cada 100 personas que respondieron, 95 están al día y 5 deben el alquiler."></div>
+        <p>Se paga, pero a costa de todo lo demás. Quienes deben el alquiler pasaron de <span data-d="pago.serieAlDia.1.debe" data-dec="0">2</span>% en 2023 a <span data-d="pago.serieAlDia.2.debe" data-dec="0">5</span>% en 2026. En 2020, en plena pandemia, eran <span data-d="pago.serieAlDia.0.debe" data-dec="0">12</span>%.</p>
+      </div>
+    </section>
+
+    <!-- 8 · Salir -->
+    <section class="paso" id="salir">
+      <div class="paso__in">
+        <p class="lam">Lámina 09 / Salir</p>
+        <h2>Dos salidas, una con traba</h2>
+        <p class="dato"><strong class="cifra"><span data-d="futuro.expectativa5Anios.1.v">35,8</span>%</strong> <span class="dato__que">de quienes respondieron espera vivir en una vivienda propia dentro de cinco años.</span></p>
+        <p><strong><span data-d="futuro.expectativa5Anios.0.v">56,4</span>% proyecta seguir alquilando.</strong> En la maqueta, la franja celeste va hacia la puerta del pasillo y la roja hacia la ventana, que tiene barra y candado.</p>
+        <p>Entre quienes aspiran a la vivienda propia, el medio más mencionado es el préstamo bancario o crédito hipotecario (aprox. <span data-d="futuro.medios.items.0.v" data-dec="0">89</span> menciones, respuesta múltiple). <span data-t="futuro.paradoja">La vía más elegida para salir del alquiler (el crédito hipotecario) es la que hoy presenta mayores restricciones de acceso.</span></p>
+        <p class="nota">Hubo otra salida: <span data-d="contrato.dejaronDeAlquilar.totalPct">4,9</span>% dejó de alquilar respecto del año anterior, y <span data-d="contrato.dejaronDeAlquilar.motivos.0.v">68,4</span>% de ese grupo fue porque no pudo seguir pagando. Es una base muy chica, unas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-dec="0">19</span> personas: sirve como señal, no como titular.</p>
+      </div>
+    </section>
+
+    <!-- 9 · Cierre -->
+    <section class="paso paso--cierre" id="cierre">
+      <div class="paso__in">
+        <p class="lam">Lámina 10 / Cierre</p>
+        <h2>Lo que deja el recorrido</h2>
+        <blockquote class="cita">
+          <p data-t="conclusiones.4">El sueño de la casa propia persiste en poco más de un tercio de los encuestados, pero hay que allanar el camino.</p>
+          <footer>Conclusiones del reporte, Observatorio Data Encuentro</footer>
+        </blockquote>
+        <p>Desde que se derogó la Ley de Alquileres, en diciembre de 2023:</p>
+        <ul class="lista">
+          <li><strong><span data-d="ley.percepcion.0.v">50,9</span>%</strong> dice que es más difícil alquilar.</li>
+          <li><strong><span data-d="ley.percepcion.1.v">24,7</span>%</strong> dice que nada cambió.</li>
+          <li><strong><span data-d="ley.percepcion.3.v">10,3</span>%</strong> dice que es más fácil alquilar.</li>
+          <li><strong><span data-d="ley.percepcion.2.v">14,1</span>%</strong> no sabe o no contesta.</li>
+        </ul>
+        <p class="nota">Abajo están la ficha metodológica y el enlace al reporte completo.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="pie" id="ficha">
+  <div class="pie__in">
+    <h2>Ficha metodológica</h2>
+    <dl class="ficha">
+      <div><dt>Estudio</dt><dd><span data-t="ficha.titulo">7mo Sondeo de alquileres en la ciudad de Santa Fe</span>. <span data-t="ficha.edicion">Reporte 2026</span>.</dd></div>
+      <div><dt>Casos</dt><dd><span data-d="ficha.casos" data-dec="0">388</span> casos.</dd></div>
+      <div><dt>Relevamiento</dt><dd data-t="ficha.relevamiento">febrero a abril de 2026</dd></div>
+      <div><dt>Método</dt><dd data-t="ficha.metodo">Cuestionario autoadministrado en formato virtual. Muestra no probabilística: describe a quienes respondieron y permite comparar tendencias, sin representatividad estadística del total de inquilinos de Santa Fe.</dd></div>
+      <div><dt>Quiénes respondieron</dt><dd><span data-d="perfil.genero.0.v">68,3</span>% son mujeres y <span data-d="perfil.ocupacion.0.v">41,5</span>% tiene alguna relación laboral con el Estado. Por eso acá se habla de quienes respondieron y no de todas las personas que alquilan en la ciudad.</dd></div>
+      <div><dt>Serie</dt><dd data-t="ficha.serie">Séptimo sondeo; la serie se documenta desde 2019. Relevamiento anterior: 2023.</dd></div>
+      <div><dt>Fuente</dt><dd><span data-t="ficha.fuente">Observatorio Data Encuentro</span> (Encuentro Santa Fe). Autoría: <span data-t="ficha.autoria.0">Franco Fantini (Magíster en Evaluación de Políticas Públicas)</span> y <span data-t="ficha.autoria.1">Mercedes Gaggiamo (estudiante de Lic. en Sociología)</span>.</dd></div>
+      <div><dt>Marcas</dt><dd>"Aprox." indica una cantidad leída del eje de un gráfico. "Elaboración propia sobre el reporte" indica una suma hecha sobre categorías que el reporte publica por separado.</dd></div>
+    </dl>
+    <p class="aviso aviso--pie">Prototipo de divulgación no oficial. No reemplaza al reporte.</p>
+    <p class="pie__enlaces">
+      <a href="#">Reporte completo (PDF)</a><!-- TODO: URL pública del PDF -->
+      <a href="../index.html">Ver las siete versiones</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

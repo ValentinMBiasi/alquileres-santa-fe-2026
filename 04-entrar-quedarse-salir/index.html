@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar, quedarse, salir · El recorrido de alquilar en Santa Fe (7mo Sondeo, 2026)</title>
+<meta name="description" content="Las tres etapas de alquilar en la ciudad de Santa Fe y el obstáculo de cada una, según las 388 personas que respondieron el 7mo Sondeo de alquileres del Observatorio Data Encuentro (2026). Prototipo de divulgación no oficial.">
+<meta name="theme-color" content="#004a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23004a52%27/%3E%3Cpath d=%27M7 25V7M7 25h18M7 7a18 18 0 0 1 18 18%27 fill=%27none%27 stroke=%27%23b3e0e3%27 stroke-width=%272.5%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,700;1,400&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<!-- Geometría del plano: se dibuja una sola vez y se reutiliza como planta general y como plano llave de cada etapa -->
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="planta" viewBox="0 0 1200 420">
+    <!-- zonas (se rellenan con --z1, --z2, --z3 para marcar la etapa) -->
+    <rect x="40" y="160" width="260" height="220" style="fill:var(--z1,transparent)"/>
+    <rect x="300" y="60" width="540" height="320" style="fill:var(--z2,transparent)"/>
+    <path d="M840 60H1170V215H940V380H840z" style="fill:var(--z3,transparent)"/>
+
+    <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- mobiliario -->
+      <g style="stroke-width:1.3px;opacity:var(--mueble,.5)">
+        <path d="M48 168h110v62H48z M66 168v62 M84 168v62 M102 168v62 M120 168v62 M138 168v62"/>
+        <path d="M48 318h56v54H48z M48 318l56 54 M104 318l-56 54"/>
+        <path d="M330 78h112v92H330z M330 102h112 M340 83h40v14h-40z M392 83h40v14h-40z"/>
+        <path d="M548 68h46v46h-46z M548 68l46 46 M624 68h20v10h-20z M632 150h20v26h-20z"/>
+        <ellipse cx="634" cy="93" rx="10" ry="14"/>
+        <path d="M668 68h164v26H668z M770 73h36v16h-36z"/>
+        <circle cx="700" cy="81" r="6"/><circle cx="722" cy="81" r="6"/>
+        <circle cx="410" cy="336" r="22"/>
+        <circle cx="410" cy="305" r="6"/><circle cx="410" cy="367" r="6"/><circle cx="379" cy="336" r="6"/><circle cx="441" cy="336" r="6"/>
+        <path d="M590 338h150v32H590z M590 349h150"/>
+      </g>
+      <!-- palier y pasillo de salida: muros finos -->
+      <path style="stroke-width:var(--medio,3px)" d="M300 160H40V255 M40 305V380H300"/>
+      <path style="stroke-width:var(--medio,3px)" d="M840 60H940V100 M940 160V300 M940 360V380H840"/>
+      <!-- casa propia: en línea de trazos, como lo que todavía es proyecto -->
+      <path style="stroke-width:var(--medio,3px)" stroke-dasharray="11 8" stroke-linecap="butt" d="M940 60H1170V215H940 M1085 60V150"/>
+      <!-- departamento: muros gruesos -->
+      <path stroke-width="9" d="M300 250V60H840V250 M840 310V380H300V310"/>
+      <path stroke-width="5" d="M300 200H470 M520 200H575 M620 200H710 M800 200H840 M540 60V200 M660 60V200"/>
+      <!-- puertas: hoja y recorrido de apertura -->
+      <g style="stroke-width:var(--fino,1.4px)" stroke-linecap="butt">
+        <path d="M360 310A60 60 0 0 0 300 250"/>
+        <path d="M900 310A60 60 0 0 0 840 250"/>
+        <path d="M470 150A50 50 0 0 1 520 200"/>
+        <path d="M575 155A45 45 0 0 1 620 200"/>
+        <path d="M1000 160A60 60 0 0 0 940 100"/>
+        <path d="M1000 300A60 60 0 0 1 940 360"/>
+      </g>
+      <path style="stroke-width:var(--hoja,3px)" stroke-linecap="butt" d="M300 310H360 M840 310H900 M470 200V150 M575 200V155 M940 160H1000 M940 300H1000"/>
+    </g>
+    <!-- el recorrido -->
+    <g style="stroke:var(--ruta,currentColor);fill:var(--ruta,currentColor)">
+      <path fill="none" style="stroke-width:var(--ruta-w,3px)" stroke-dasharray="1 9" stroke-linecap="round" d="M8 280H890 M890 280V130H1040 M890 280V330H1172"/>
+      <path stroke="none" d="M1056 130l-16-8v16z M1188 330l-16-8v16z"/>
+    </g>
+  </symbol>
+</svg>
+
+<p class="aviso"><strong>Prototipo de divulgación no oficial.</strong> <span>Datos del 7mo Sondeo de alquileres, Observatorio Data Encuentro.</span></p>
+
+<header class="tope">
+  <div class="ancho tope-g">
+    <a class="rotulo mono" href="#inicio">/ Data Encuentro / Alquileres /</a>
+    <nav aria-label="Mapa de la página: las tres etapas">
+      <ol class="tira">
+        <li><a href="#contexto"><span class="tira-n mono">00</span><span class="tira-t">Contexto</span></a></li>
+        <li><a href="#entrar"><span class="tira-n mono">01</span><span class="tira-t">Entrar</span></a></li>
+        <li><a href="#quedarse"><span class="tira-n mono">02</span><span class="tira-t">Quedarse</span></a></li>
+        <li><a href="#salir"><span class="tira-n mono">03</span><span class="tira-t">Salir</span></a></li>
+        <li><a href="#cierre"><span class="tira-n mono">04</span><span class="tira-t">Cierre</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ============================ APERTURA ============================ -->
+<section class="hero plano-fondo" id="inicio" aria-labelledby="t-inicio">
+  <div class="ancho">
+    <p class="mono kicker">/ 7mo Sondeo de alquileres / Ciudad de Santa Fe / Reporte 2026 /</p>
+    <h1 id="t-inicio">Entrar, quedarse, salir</h1>
+    <div class="hero-cab">
+      <p class="hero-lede">Alquilar en Santa Fe es un recorrido con tres puertas. <span data-d="ficha.casos" data-f="n">388</span> personas respondieron el sondeo y contaron qué traba cada una: los requisitos para entrar, el pago para quedarse, el crédito para salir.</p>
+      <dl class="mini-ficha mono">
+        <div><dt>Casos</dt><dd><span data-d="ficha.casos" data-f="n">388</span> encuestados</dd></div>
+        <div><dt>Relevamiento</dt><dd data-t="ficha.relevamiento">febrero a abril de 2026</dd></div>
+        <div><dt>Muestra</dt><dd>no probabilística</dd></div>
+      </dl>
+    </div>
+
+    <figure class="planta-general">
+      <figcaption class="mono planta-rot"><span>Planta general</span><span>Departamento de 2 ambientes</span><span>Sin escala</span></figcaption>
+      <svg id="plano-general" class="plano" viewBox="0 0 1200 420" role="img" aria-label="Plano de un departamento de dos ambientes que representa el recorrido de alquilar. Desde el palier se entra por la puerta de entrada (etapa 1), se atraviesa el departamento (etapa 2) y se llega a un pasillo de salida con dos puertas (etapa 3): una da a la casa propia, dibujada en línea de trazos, y la otra deja fuera del alquiler.">
+        <use href="#planta"/>
+        <g class="pl-txt" aria-hidden="true">
+          <text x="52" y="262">ACCESO</text>
+          <text x="196" y="364">PALIER</text>
+          <text x="312" y="190">DORMITORIO</text>
+          <text x="600" y="136" text-anchor="middle">BAÑO</text>
+          <text x="750" y="140" text-anchor="middle">COCINA</text>
+          <text x="312" y="230">ESTAR-COMEDOR</text>
+          <text x="1055" y="196" text-anchor="middle">CASA PROPIA</text>
+          <text x="1010" y="366">FUERA DEL ALQUILER</text>
+          <text x="890" y="398" text-anchor="middle">PASILLO</text>
+        </g>
+        <g class="pines" aria-hidden="true">
+          <g transform="translate(240 280)"><g class="pin"><circle r="16"/><text y="6">1</text></g></g>
+          <g transform="translate(570 280)"><g class="pin"><circle r="16"/><text y="6">2</text></g></g>
+          <g transform="translate(890 280)"><g class="pin"><circle r="16"/><text y="6">3</text></g></g>
+        </g>
+      </svg>
+
+      <ol class="etapas-mapa">
+        <li class="etapa-col" data-z="1">
+          <a href="#entrar">
+            <span class="cota mono"><span><i class="pinito" aria-hidden="true">1</i> Entrar</span></span>
+            <span class="etapa-obst"><span class="tag">Obstáculo</span> Los requisitos</span>
+            <span class="etapa-dato"><b data-d="problemas.principal.@Garantías">31,7%</b> de los encuestados señala las garantías como el principal problema al alquilar.</span>
+            <span class="etapa-ir mono">Ir a la etapa 01 <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li class="etapa-col" data-z="2">
+          <a href="#quedarse">
+            <span class="cota mono"><span><i class="pinito" aria-hidden="true">2</i> Quedarse</span></span>
+            <span class="etapa-obst"><span class="tag">Obstáculo</span> Sostener el pago</span>
+            <span class="etapa-dato"><b data-d="pago.mitadOMas.v">53,6%</b> destina al alquiler la mitad o más de sus ingresos. <span class="ep">Elaboración propia sobre el reporte.</span></span>
+            <span class="etapa-ir mono">Ir a la etapa 02 <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li class="etapa-col" data-z="3">
+          <a href="#salir">
+            <span class="cota mono"><span><i class="pinito" aria-hidden="true">3</i> Salir</span></span>
+            <span class="etapa-obst"><span class="tag">Obstáculo</span> El crédito</span>
+            <span class="etapa-dato"><b data-d="futuro.expectativa5Anios.@Vivir en una vivienda propia">35,8%</b> espera vivir en una vivienda propia dentro de cinco años; <b data-d="futuro.expectativa5Anios.@Seguir alquilando">56,4%</b> proyecta seguir alquilando.</span>
+            <span class="etapa-ir mono">Ir a la etapa 03 <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+      </ol>
+      <p class="planta-nota">El plano es un departamento de 2 ambientes porque es el caso más frecuente entre quienes respondieron: <span data-d="vivienda.tipo.@Departamento">65,0%</span> alquila un departamento y <span data-d="vivienda.ambientesDepartamento.@2">57,1%</span> de esos departamentos tiene 2 ambientes. La línea de puntos es el recorrido; la casa propia va en línea de trazos, como se dibuja lo que todavía es proyecto.</p>
+    </figure>
+  </div>
+</section>
+
+<noscript><p class="sin-js">Los gráficos de esta página se dibujan con JavaScript. Sin JavaScript vas a poder leer igual todas las cifras principales en el texto.</p></noscript>
+
+<!-- ============================ 00 CONTEXTO ============================ -->
+<section class="lamina" id="contexto" aria-labelledby="t-contexto">
+  <div class="ancho">
+    <p class="cajetin mono"><span>Lámina 00</span><span>Contexto: el terreno</span><span>Fuente: censos citados por el reporte y sondeo 2026</span></p>
+    <div class="lamina-cab">
+      <h2 id="t-contexto">Alquilar es, cada vez más, la forma de acceder a una vivienda</h2>
+      <p>Antes de entrar al departamento, el terreno. Los censos que cita el reporte muestran una ciudad con más hogares que alquilan y más hogares de una sola persona. Las respuestas del sondeo van en la misma dirección.</p>
+    </div>
+
+    <div class="figs">
+      <figure class="fig c7">
+        <p class="fig-n mono">Fig. 0.1 <span>Censos 2001 y 2022</span></p>
+        <h3>De cada 100 hogares de la ciudad, <b data-d="censo.hogaresInquilinos.2001" data-f="n">12</b> alquilaban en 2001. En 2022, <b data-d="censo.hogaresInquilinos.2022" data-f="n">23</b>.</h3>
+        <div class="g" data-g="inquilinos"></div>
+        <p class="nota">Hogares inquilinos sobre el total de hogares de la ciudad de Santa Fe: <span data-d="censo.hogaresInquilinos.2001" data-f="pctn">12%</span> en 2001 y <span data-d="censo.hogaresInquilinos.2022" data-f="pctn">23%</span> en 2022. Es un dato censal citado por el reporte, no del sondeo. Cada baldosa es un hogar de cada 100.</p>
+      </figure>
+
+      <figure class="fig c5">
+        <p class="fig-n mono">Fig. 0.2 <span>Censos 2010 y 2022</span></p>
+        <h3>Los hogares de una sola persona pasaron de <b data-d="censo.hogaresUnipersonales.2010" data-f="pctn">20%</b> en 2010 a <b data-d="censo.hogaresUnipersonales.2022" data-f="pctn">27,5%</b> en 2022.</h3>
+        <div class="g" data-g="unipersonales"></div>
+        <p class="nota">Hogares unipersonales sobre el total de hogares de la ciudad. Dato censal citado por el reporte, no del sondeo.</p>
+      </figure>
+
+      <div class="fig c12">
+        <p class="fig-n mono">Fig. 0.3 <span>Sondeo 2026 · % de encuestados</span></p>
+        <h3>Entre quienes respondieron, lo más frecuente es vivir solo, alquilar un departamento de 2 ambientes y estar en el Centro.</h3>
+        <ul class="medidas">
+          <li class="medida">
+            <span class="medida-n" data-d="vivienda.hogar.@Vivo solo">37,4%</span>
+            <span class="medida-b" aria-hidden="true"><i data-m="vivienda.hogar.@Vivo solo" style="--p:.374"></i></span>
+            <span class="medida-t">de los encuestados vive solo o sola. Es la forma de hogar más frecuente.</span>
+          </li>
+          <li class="medida">
+            <span class="medida-n" data-d="vivienda.tipo.@Departamento">65,0%</span>
+            <span class="medida-b" aria-hidden="true"><i data-m="vivienda.tipo.@Departamento" style="--p:.65"></i></span>
+            <span class="medida-t">de los encuestados alquila un departamento.</span>
+          </li>
+          <li class="medida">
+            <span class="medida-n" data-d="vivienda.ambientesDepartamento.@2">57,1%</span>
+            <span class="medida-b" aria-hidden="true"><i data-m="vivienda.ambientesDepartamento.@2" style="--p:.571"></i></span>
+            <span class="medida-t">de esos departamentos tiene 2 ambientes.</span>
+          </li>
+          <li class="medida">
+            <span class="medida-n" data-d="perfil.distrito.items.@Centro">53,1%</span>
+            <span class="medida-b" aria-hidden="true"><i data-m="perfil.distrito.items.@Centro" style="--p:.531"></i></span>
+            <span class="medida-t">de los encuestados vive en el distrito Centro.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 01 ENTRAR ============================ -->
+<section class="etapa" id="entrar" aria-labelledby="t-entrar">
+  <header class="etapa-cab plano-fondo">
+    <div class="ancho etapa-cab-g">
+      <p class="etapa-num" aria-hidden="true">01</p>
+      <div class="etapa-tit">
+        <p class="mono kicker">Etapa 1 de 3</p>
+        <h2 id="t-entrar">Entrar</h2>
+        <p class="obst"><span class="tag">Obstáculo</span> Los requisitos</p>
+        <p class="etapa-bajada">Antes de la llave hay que pasar por la puerta. Para quienes respondieron, lo que más la traba son las garantías; después vienen los precios y los requisitos de las inmobiliarias.</p>
+      </div>
+      <figure class="llave">
+        <svg class="plano" viewBox="0 0 1200 420" aria-hidden="true" focusable="false" style="--z1:rgba(179,224,227,.34)"><use href="#planta"/></svg>
+        <figcaption class="mono">Plano llave · La puerta de entrada</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="lamina">
+    <div class="ancho">
+      <p class="cajetin mono"><span>Lámina 01</span><span>Entrar</span><span>Base: <span data-d="ficha.casos" data-f="n">388</span> encuestados · % salvo indicación</span></p>
+      <div class="figs">
+        <figure class="fig c7">
+          <p class="fig-n mono">Fig. 1.1 <span>Principal problema al alquilar · % de encuestados</span></p>
+          <h3>Las garantías son el principal problema para <b data-d="problemas.principal.@Garantías">31,7%</b> de los encuestados.</h3>
+          <div class="g" data-g="problemas"></div>
+          <p class="nota">En rojo, los tres problemas más señalados: garantías, precios (<span data-d="problemas.principal.@Precios">27,4%</span>) y requisitos en general y abusos de inmobiliarias (<span data-d="problemas.principal.@Requisitos">16,5%</span>).</p>
+        </figure>
+
+        <figure class="fig c5">
+          <p class="fig-n mono">Fig. 1.2 <span>Con quién se alquila · % de encuestados</span></p>
+          <h3><b data-d="vivienda.mediacion.@Inmobiliaria">60,4%</b> de los encuestados alquila a través de una inmobiliaria.</h3>
+          <div class="g" data-g="mediacion"></div>
+          <p class="nota">Seis de cada diez pasan por una inmobiliaria para firmar. «Requisitos en general y abusos de inmobiliarias» es el tercer problema más señalado.</p>
+        </figure>
+
+        <figure class="fig c7">
+          <p class="fig-n mono">Fig. 1.3 <span>Qué se prioriza al elegir vivienda · % de encuestados</span></p>
+          <h3>Al elegir pesa más dónde que cuánto: zona y cercanía suman <b data-d="problemas.ubicacionMasCercania.v">55,1%</b>; el precio quedó en <b data-d="problemas.prioridadAlElegir.@Precio">16,3%</b>.</h3>
+          <div class="g" data-g="prioridad"></div>
+          <p class="nota">En 2023 el precio era la prioridad para <span data-d="comparacion2023.@Precio como.y2023" data-f="pctn">29%</span> y la cercanía para <span data-d="comparacion2023.@Cercanía como.y2023" data-f="pctn">7,7%</span>. A confirmar con los autores: los valores de 2026 son los del gráfico del reporte; el texto del mismo informe dice cercanía 25,3% y precio 15%.</p>
+        </figure>
+
+        <figure class="fig c5 fig-favor">
+          <p class="fig-n mono">Fig. 1.4 <span>Dato a favor · 2023 y 2026</span></p>
+          <h3>Lo que mejoró: la falta de opciones como principal problema bajó de <b data-d="comparacion2023.@Poca oferta.y2023" data-f="pctn">21%</b> en 2023 a <b data-d="comparacion2023.@Poca oferta.y2026">7,9%</b> en 2026.</h3>
+          <div class="g" data-g="oferta"></div>
+          <p class="nota">En 2023 la categoría era «poca oferta»; en 2026 se llama «falta de opciones accesibles».</p>
+        </figure>
+      </div>
+
+      <aside class="nudo" aria-labelledby="n-entrar">
+        <svg class="delta" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><path d="M22 4 41 37H3z"/><text x="22" y="31" text-anchor="middle">1</text></svg>
+        <div>
+          <h3 id="n-entrar">Dónde está el nudo</h3>
+          <p>En las garantías. Encabezan la lista con ley y sin ley: eran el primer problema en 2023, antes de la derogación, y lo siguen siendo en 2026 (<span data-d="problemas.principal.@Garantías">31,7%</span> de los encuestados). La oferta creció; las condiciones para firmar no cambiaron.</p>
+          <p class="pregunta"><span class="mono">Pregunta abierta</span> Si la falta de opciones dejó de ser el problema, ¿qué parte de la barrera de entrada se puede allanar, y quién puede hacerlo?</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 02 QUEDARSE ============================ -->
+<section class="etapa" id="quedarse" aria-labelledby="t-quedarse">
+  <header class="etapa-cab plano-fondo">
+    <div class="ancho etapa-cab-g">
+      <p class="etapa-num" aria-hidden="true">02</p>
+      <div class="etapa-tit">
+        <p class="mono kicker">Etapa 2 de 3</p>
+        <h2 id="t-quedarse">Quedarse</h2>
+        <p class="obst"><span class="tag">Obstáculo</span> Sostener el pago</p>
+        <p class="etapa-bajada">Adentro, el contrato dura menos y el precio se mueve más seguido. El alquiler se paga, pero a costa de todo lo demás.</p>
+      </div>
+      <figure class="llave">
+        <svg class="plano" viewBox="0 0 1200 420" aria-hidden="true" focusable="false" style="--z2:rgba(179,224,227,.34)"><use href="#planta"/></svg>
+        <figcaption class="mono">Plano llave · Adentro, los dos ambientes</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="lamina">
+    <div class="ancho">
+      <p class="cajetin mono"><span>Lámina 02</span><span>Quedarse</span><span>Base: <span data-d="ficha.casos" data-f="n">388</span> encuestados · % salvo indicación</span></p>
+
+      <h3 class="tramo mono"><span>A</span> Las reglas del contrato</h3>
+      <div class="figs">
+        <figure class="fig c4">
+          <p class="fig-n mono">Fig. 2.1 <span>Plazo del contrato · %</span></p>
+          <h4>El contrato típico dura 2 años: <b data-d="contrato.plazo.@2 años">63,3%</b> de los encuestados.</h4>
+          <div class="g" data-g="plazo"></div>
+          <p class="nota">En 2023 el plazo más frecuente era de 3 años.</p>
+        </figure>
+
+        <figure class="fig c4">
+          <p class="fig-n mono">Fig. 2.2 <span>Cada cuánto se actualiza · %</span></p>
+          <h4>Para <b data-d="contrato.actualizaCada4MesesOMenos.v">79,9%</b> de los encuestados, el alquiler se actualiza cada cuatro meses o menos.</h4>
+          <div class="g" data-g="frecuencia"></div>
+          <p class="nota"><span class="ep">Elaboración propia sobre el reporte:</span> suma de las actualizaciones mensual, bimestral, trimestral y cuatrimestral.</p>
+        </figure>
+
+        <figure class="fig c4">
+          <p class="fig-n mono">Fig. 2.3 <span>Con qué índice · %</span></p>
+          <h4>El índice más usado es el IPC (<b data-d="contrato.indice.@IPC">51,4%</b>); le sigue el ICL (<b data-d="contrato.indice.@ICL">35,3%</b>).</h4>
+          <div class="g" data-g="indice"></div>
+          <p class="nota">IPC: índice de precios al consumidor. ICL: índice para contratos de locación.</p>
+        </figure>
+      </div>
+
+      <h3 class="tramo mono"><span>B</span> El peso sobre el ingreso</h3>
+      <div class="figs">
+        <figure class="fig c12 fig-grande">
+          <p class="fig-n mono">Fig. 2.4 <span>Qué parte del ingreso se va en el alquiler · % de encuestados</span></p>
+          <div class="grande-g">
+            <p class="cifra" data-d="pago.mitadOMas.v">53,6%</p>
+            <div>
+              <h4>de los encuestados destina al alquiler la mitad o más de sus ingresos.</h4>
+              <p class="ep">Elaboración propia sobre el reporte: suma de las tres categorías en rojo. El texto del reporte lo redondea a 53%.</p>
+            </div>
+          </div>
+          <div class="g" data-g="esfuerzo"></div>
+          <p class="nota">En el sondeo de 2023, más de la mitad de los encuestados destinaba entre un tercio y la mitad de sus ingresos al alquiler; en 2026, más de la mitad destina la mitad o más. El reporte no publica el porcentaje exacto de 2023.</p>
+        </figure>
+      </div>
+
+      <h3 class="tramo mono"><span>C</span> Cómo se sostiene</h3>
+      <div class="figs">
+        <figure class="fig c6">
+          <p class="fig-n mono">Fig. 2.5 <span>Qué se recortó · menciones, aprox.</span></p>
+          <h4><b data-d="pago.recorto.@Sí">82,4%</b> de los encuestados recortó otros gastos para poder pagar el alquiler.</h4>
+          <div class="g" data-g="recortes"></div>
+          <p class="nota">Menciones (respuesta múltiple). Las cantidades son aproximadas: están leídas del eje del gráfico del reporte, que no publica el número exacto. Sirven para ordenar y dar proporción, no para citar con precisión.</p>
+        </figure>
+
+        <div class="c6 pila">
+          <figure class="fig">
+            <p class="fig-n mono">Fig. 2.6 <span>Pagar hoy frente a febrero de 2025 · %</span></p>
+            <h4>A <b data-d="pago.vsFeb2025.@Más difícil">73,2%</b> de los encuestados le resulta más difícil pagar el alquiler que en febrero de 2025.</h4>
+            <div class="g" data-g="vsfeb"></div>
+          </figure>
+
+          <figure class="fig">
+            <p class="fig-n mono">Fig. 2.7 <span>Quienes deben el alquiler · % en cada sondeo</span></p>
+            <h4><b data-d="pago.ultimoPago.@Está al día">95,1%</b> de los encuestados está al día. Quienes deben pasaron de <b data-d="comparacion2023.@Debe.y2023" data-f="pctn">2%</b> en 2023 a <b data-d="comparacion2023.@Debe.y2026" data-f="pctn">5%</b> en 2026.</h4>
+            <div class="g" data-g="debe"></div>
+            <p class="nota">En 2026, <span data-d="pago.ultimoPago.@Debe hasta">4,6%</span> debe hasta dos meses y <span data-d="pago.ultimoPago.@Debe más">0,3%</span> más de dos. En 2020, en plena pandemia, debía <span data-d="pago.serieAlDia.@2020.debe" data-f="pctn">12%</span>.</p>
+          </figure>
+        </div>
+      </div>
+
+      <aside class="nudo" aria-labelledby="n-quedarse">
+        <svg class="delta" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><path d="M22 4 41 37H3z"/><text x="22" y="31" text-anchor="middle">2</text></svg>
+        <div>
+          <h3 id="n-quedarse">Dónde está el nudo</h3>
+          <p>En un precio que se mueve más rápido que el ingreso. El pago se sostiene (<span data-d="pago.ultimoPago.@Está al día">95,1%</span> está al día), pero a costa de lo demás: <span data-d="pago.mitadOMas.v">53,6%</span> destina la mitad o más de sus ingresos y <span data-d="pago.recorto.@Sí">82,4%</span> recortó otros gastos. Entre quienes dicen que alquilar se volvió más difícil tras la derogación de la ley, la razón más citada (<span data-d="ley.razones.masDificil.@Actualizaciones">49,5%</span> de ese grupo) es que las actualizaciones son constantes y el alquiler aumenta más rápido que el ingreso.</p>
+          <p class="pregunta"><span class="mono">Pregunta abierta</span> ¿Cuánto tiempo se sostiene un pago que se sostiene recortando?</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 03 SALIR ============================ -->
+<section class="etapa" id="salir" aria-labelledby="t-salir">
+  <header class="etapa-cab plano-fondo">
+    <div class="ancho etapa-cab-g">
+      <p class="etapa-num" aria-hidden="true">03</p>
+      <div class="etapa-tit">
+        <p class="mono kicker">Etapa 3 de 3</p>
+        <h2 id="t-salir">Salir</h2>
+        <p class="obst"><span class="tag">Obstáculo</span> El crédito</p>
+        <p class="etapa-bajada">El pasillo de salida tiene dos puertas: una lleva a la casa propia y la otra deja fuera del alquiler. Más de la mitad de los encuestados proyecta no cruzar ninguna y seguir alquilando.</p>
+      </div>
+      <figure class="llave">
+        <svg class="plano" viewBox="0 0 1200 420" aria-hidden="true" focusable="false" style="--z3:rgba(179,224,227,.34)"><use href="#planta"/></svg>
+        <figcaption class="mono">Plano llave · El pasillo y sus dos puertas</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="lamina">
+    <div class="ancho">
+      <p class="cajetin mono"><span>Lámina 03</span><span>Salir</span><span>Base: <span data-d="ficha.casos" data-f="n">388</span> encuestados · % salvo indicación</span></p>
+
+      <div class="figs">
+        <figure class="fig c12">
+          <p class="fig-n mono">Fig. 3.1 <span>Dónde espera estar dentro de cinco años · % de encuestados</span></p>
+          <h3>Dentro de cinco años, <b data-d="futuro.expectativa5Anios.@Seguir alquilando">56,4%</b> de los encuestados se ve alquilando y <b data-d="futuro.expectativa5Anios.@Vivir en una vivienda propia">35,8%</b>, en una vivienda propia.</h3>
+          <div class="g" data-g="expectativa"></div>
+        </figure>
+      </div>
+
+      <div class="salidas">
+        <section class="salida" aria-labelledby="t-salida-a">
+          <p class="salida-rot mono"><span class="puerta" aria-hidden="true"></span> Salida A</p>
+          <h3 id="t-salida-a">Hacia la casa propia</h3>
+          <p class="salida-lede"><b class="cifra-m" data-d="futuro.expectativa5Anios.@Vivir en una vivienda propia">35,8%</b> de los encuestados espera vivir en una vivienda propia dentro de cinco años.</p>
+
+          <figure class="fig">
+            <p class="fig-n mono">Fig. 3.2 <span>Cómo piensa conseguirla · % de quienes aspiran a vivienda propia</span></p>
+            <h4><b data-d="futuro.comoConseguirla.items.@Comprar una vivienda terminada">74,1%</b> de quienes aspiran a la vivienda propia quiere comprar una ya terminada.</h4>
+            <div class="g" data-g="como"></div>
+          </figure>
+
+          <figure class="fig">
+            <p class="fig-n mono">Fig. 3.3 <span>Con qué medios · menciones, aprox.</span></p>
+            <h4>El crédito hipotecario es la vía más mencionada: <b><small>aprox.</small> <span data-d="futuro.medios.items.@Préstamo bancario" data-f="n">89</span></b> menciones.</h4>
+            <div class="g" data-g="medios"></div>
+            <p class="nota">Menciones (respuesta múltiple) de quienes aspiran a vivienda propia. Cantidades aproximadas, leídas del eje del gráfico del reporte: sirven para ordenar, no para citar con precisión.</p>
+          </figure>
+
+          <blockquote class="paradoja">
+            <p data-t="futuro.paradoja">La vía más elegida para salir del alquiler (el crédito hipotecario) es la que hoy presenta mayores restricciones de acceso.</p>
+          </blockquote>
+        </section>
+
+        <section class="salida salida-b" aria-labelledby="t-salida-b">
+          <p class="salida-rot mono"><span class="puerta" aria-hidden="true"></span> Salida B</p>
+          <h3 id="t-salida-b">Hacia afuera del sistema</h3>
+          <p class="salida-lede"><b class="cifra-m" data-d="contrato.dejaronDeAlquilar.totalPct">4,9%</b> de los encuestados dejó de alquilar respecto del año anterior: unas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="n">19</span> personas.</p>
+
+          <figure class="fig">
+            <p class="fig-n mono">Fig. 3.4 <span>El tamaño de la base · personas</span></p>
+            <h4>Unas <b data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="n">19</b> personas de <span data-d="ficha.casos" data-f="n">388</span>: una base muy chica.</h4>
+            <div class="g" data-g="base"></div>
+            <p class="nota aviso-base" data-t="contrato.dejaronDeAlquilar.advertencia">Base muy chica (unas 19 personas). Sirve como señal, no como titular.</p>
+          </figure>
+
+          <figure class="fig">
+            <p class="fig-n mono">Fig. 3.5 <span>Por qué dejó de alquilar · % de quienes dejaron · base: unas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="n">19</span> personas</span></p>
+            <h4><b data-d="contrato.dejaronDeAlquilar.motivos.@Imposibilidad">68,4%</b> de quienes dejaron de alquilar lo hizo porque no pudo seguir pagando (base: unas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="n">19</span> personas).</h4>
+            <div class="g" data-g="motivos"></div>
+            <p class="nota">El otro <span data-d="contrato.dejaronDeAlquilar.motivos.@Mudanza">31,6%</span> se mudó a una casa propia o prestada, lo que incluye volver a la casa familiar.</p>
+          </figure>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="ordena plano-fondo">
+    <div class="ancho ordena-g">
+      <p class="mono kicker">El dato que ordena todo</p>
+      <p class="ordena-cifra"><span data-d="futuro.expectativa5Anios.@Seguir alquilando">56,4%</span></p>
+      <p class="ordena-t">de los encuestados proyecta seguir alquilando dentro de cinco años. Para más de la mitad, el departamento del plano no es un lugar de paso.</p>
+    </div>
+  </div>
+
+  <div class="lamina lamina-corta">
+    <div class="ancho">
+      <aside class="nudo" aria-labelledby="n-salir">
+        <svg class="delta" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><path d="M22 4 41 37H3z"/><text x="22" y="31" text-anchor="middle">3</text></svg>
+        <div>
+          <h3 id="n-salir">Dónde está el nudo</h3>
+          <p>En el crédito. La salida más deseada es la casa propia (<span data-d="futuro.expectativa5Anios.@Vivir en una vivienda propia">35,8%</span> de los encuestados) y la vía más mencionada para llegar es el crédito hipotecario, que según el reporte es la que hoy presenta mayores restricciones de acceso. La otra salida existe, pero es hacia afuera: entre quienes dejaron de alquilar (base muy chica: unas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="n">19</span> personas), <span data-d="contrato.dejaronDeAlquilar.motivos.@Imposibilidad">68,4%</span> lo hizo por no poder seguir pagando.</p>
+          <p class="pregunta"><span class="mono">Pregunta abierta</span> ¿Qué significa allanar el camino cuando más de la mitad de los encuestados no espera salir del alquiler?</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 04 CIERRE ============================ -->
+<section class="lamina cierre" id="cierre" aria-labelledby="t-cierre">
+  <div class="ancho">
+    <p class="cajetin mono"><span>Lámina 04</span><span>Cierre</span><span>Conclusiones del reporte, percepción sobre la ley y ficha</span></p>
+    <div class="lamina-cab">
+      <h2 id="t-cierre">Permanecer es difícil y acceder se complejiza</h2>
+      <p>Las cinco conclusiones del reporte, tal como las formula el Observatorio.</p>
+    </div>
+
+    <ol class="conclusiones">
+      <li><span class="mono">Contexto</span><p data-t="conclusiones.0">El alquiler en Santa Fe es, de modo creciente, la estrategia residencial para acceder a una vivienda. Crecen la inquilinización y los hogares unipersonales que alquilan.</p></li>
+      <li><span class="mono">Quedarse</span><p data-t="conclusiones.1">El alquiler pasó de ser un gasto central a ser el gasto dominante del presupuesto familiar: 8 de cada 10 encuestados recortó otros gastos para poder pagar.</p></li>
+      <li><span class="mono">Quedarse</span><p data-t="conclusiones.2">Tras la derogación de la ley aumentó la oferta de inmuebles, pero los plazos se acortaron y las actualizaciones se volvieron más frecuentes.</p></li>
+      <li><span class="mono">Entrar</span><p data-t="conclusiones.3">Lo que no cambió son las barreras de ingreso: las garantías siguen siendo el principal obstáculo. Permanecer en el alquiler es difícil y acceder se complejiza.</p></li>
+      <li><span class="mono">Salir</span><p data-t="conclusiones.4">El sueño de la casa propia persiste en poco más de un tercio de los encuestados, pero hay que allanar el camino.</p></li>
+    </ol>
+
+    <div class="figs">
+      <figure class="fig c12">
+        <p class="fig-n mono">Fig. 4.1 <span>Alquilar después de la derogación de la Ley de Alquileres · % de encuestados</span></p>
+        <h3>La percepción sobre la ley, en una línea: <b data-d="ley.percepcion.@Es más difícil">50,9%</b> de los encuestados dice que ahora es más difícil alquilar, <b data-d="ley.percepcion.@Nada">24,7%</b> que nada cambió y <b data-d="ley.percepcion.@Es más fácil">10,3%</b> que es más fácil.</h3>
+        <div class="g" data-g="ley"></div>
+        <p class="nota">El <span data-d="ley.percepcion.@Ns/Nc">14,1%</span> restante no sabe o no contesta. La Ley N° 27.551 fue derogada en diciembre de 2023 por el DNU 70/2023; el sondeo anterior se hizo ese año, antes de la derogación.</p>
+      </figure>
+    </div>
+
+    <div class="abierto">
+      <p class="mono">Queda abierto</p>
+      <p>El reporte diagnostica y termina con un pedido: allanar el camino. No dice cómo. Las tres puertas del plano son tres lugares donde hacerse esa pregunta.</p>
+      <ul class="puertas-fin">
+        <li><a href="#entrar"><span class="mono">01</span> Entrar: las garantías</a></li>
+        <li><a href="#quedarse"><span class="mono">02</span> Quedarse: el pago</a></li>
+        <li><a href="#salir"><span class="mono">03</span> Salir: el crédito</a></li>
+      </ul>
+    </div>
+
+    <section class="ficha" aria-labelledby="t-ficha">
+      <h2 id="t-ficha" class="ficha-t mono">Ficha metodológica</h2>
+      <dl class="ficha-dl">
+        <div><dt>Estudio</dt><dd><span data-t="ficha.titulo">7mo Sondeo de alquileres en la ciudad de Santa Fe</span>. <span data-t="ficha.edicion">Reporte 2026</span>.</dd></div>
+        <div><dt>Casos</dt><dd><span data-d="ficha.casos" data-f="n">388</span> personas encuestadas.</dd></div>
+        <div><dt>Relevamiento</dt><dd data-t="ficha.relevamiento">febrero a abril de 2026</dd></div>
+        <div class="ancha"><dt>Método</dt><dd data-t="ficha.metodo">Cuestionario autoadministrado en formato virtual. Muestra no probabilística: describe a quienes respondieron y permite comparar tendencias, sin representatividad estadística del total de inquilinos de Santa Fe.</dd></div>
+        <div class="ancha"><dt>Quiénes respondieron</dt><dd><span data-d="perfil.genero.@Femenino">68,3%</span> son mujeres y <span data-d="perfil.ocupacion.@Cualquier">41,5%</span> tiene alguna relación laboral con el Estado. Por eso esta página habla de «los encuestados» y no del total de inquilinos de la ciudad.</dd></div>
+        <div><dt>Serie</dt><dd data-t="ficha.serie">Séptimo sondeo; la serie se documenta desde 2019. Relevamiento anterior: 2023.</dd></div>
+        <div><dt>Fuente</dt><dd data-t="ficha.fuente">Observatorio Data Encuentro</dd></div>
+        <div><dt>Autoría</dt><dd><span data-t="ficha.autoria.0">Franco Fantini (Magíster en Evaluación de Políticas Públicas)</span> y <span data-t="ficha.autoria.1">Mercedes Gaggiamo (estudiante de Lic. en Sociología)</span>.</dd></div>
+        <div class="ancha"><dt>Cómo leer las marcas</dt><dd><strong>aprox.</strong>: cantidad leída del eje de un gráfico del reporte, sin etiqueta numérica. <strong>Elaboración propia sobre el reporte</strong>: suma hecha para esta página sobre categorías que el reporte publica por separado. Los datos censales y las comparaciones con 2023 son los que cita el propio reporte.</dd></div>
+      </dl>
+      <p class="pdf"><a href="#">Reporte completo (PDF)</a><!-- TODO: URL pública del PDF --></p>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie plano-fondo">
+  <div class="ancho pie-g">
+    <p class="mono">/ Data Encuentro / Alquileres / Entrar, quedarse, salir /</p>
+    <p>Prototipo de divulgación no oficial. Todas las cifras provienen del 7mo Sondeo de alquileres en la ciudad de Santa Fe (Observatorio Data Encuentro, Reporte 2026). Esta página no agrega datos propios ni propone medidas.</p>
+    <p class="pie-enl"><a href="#inicio">Volver a la planta general</a> <a href="../index.html">Ver las siete versiones</a></p>
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

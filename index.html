@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alquileres 2026 · siete conceptos</title>
+<meta name="description" content="Siete versiones de web para comunicar el 7mo Sondeo de alquileres de Data Encuentro (Santa Fe, 2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500&family=Chivo+Mono&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --rojo:#b41c20; --tinta:#004a52; --tinta2:#33666b; --hoja:#ffffff; --filete:#9cc2c5; --lima:#bfc006; --naranja:#f18819; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--hoja); color:var(--tinta); font:17px/1.55 Chivo, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 5vw, 64px) clamp(16px, 4vw, 40px) 64px; }
+  .rotulo { font: 0.75rem/1.2 "Chivo Mono", ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--rojo); margin: 0 0 28px; }
+  h1 { font: 700 clamp(2.6rem, 7vw, 5rem)/.92 "Saira Condensed", "Arial Narrow", sans-serif; margin: 0 0 18px; max-width: 14ch; text-wrap: balance; }
+  .entrada { max-width: 62ch; margin: 0 0 12px; font-size: 1.1rem; }
+  .aviso { display: inline-block; background: var(--lima); padding: 6px 12px; font-size: .9rem; margin: 8px 0 40px; }
+  ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+  li { border-bottom: 1px solid var(--filete); }
+  li a { display: grid; grid-template-columns: 3.2rem 1fr auto; gap: 8px 20px; align-items: baseline; padding: 22px 8px; color: inherit; text-decoration: none; transition: background .18s, color .18s; }
+  li a:hover { background: var(--tinta); color: #fff; }
+  li a:hover .n, li a:hover .para { color: #fff; }
+  li a:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
+  .n { font: 700 2rem/1 "Saira Condensed", "Arial Narrow", sans-serif; color: var(--rojo); font-variant-numeric: tabular-nums; }
+  .t { font: 700 clamp(1.5rem, 3.4vw, 2.1rem)/1.05 "Saira Condensed", "Arial Narrow", sans-serif; display: block; }
+  .d { display: block; margin-top: 6px; max-width: 60ch; font-size: .98rem; }
+  .para { font: .72rem/1.3 "Chivo Mono", ui-monospace, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta2); text-align: right; max-width: 16ch; }
+  footer { margin-top: 36px; font-size: .9rem; color: var(--tinta2); max-width: 70ch; }
+  @media (max-width: 640px) { li a { grid-template-columns: 2.4rem 1fr; } .para { grid-column: 2; text-align: left; max-width: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="rotulo">/ Data Encuentro / Alquileres / Reporte 2026</p>
+  <h1>Un reporte, siete formas de contarlo</h1>
+  <p class="entrada">Siete versiones de web para comunicar el 7mo Sondeo de alquileres en la ciudad de Santa Fe. Todas usan las mismas cifras; cambia a quién le hablan y cómo lo muestran.</p>
+  <p class="aviso">Prototipos de divulgación no oficiales · v1</p>
+  <ol>
+    <li><a href="01-relato/index.html"><span class="n">01</span><span><span class="t">El 95% paga. Mirá a costa de qué.</span><span class="d">Relato con scroll sobre el esfuerzo de sostener el alquiler.</span></span><span class="para">Redes y prensa</span></a></li>
+    <li><a href="02-espejo/index.html"><span class="n">02</span><span><span class="t">¿Y vos cómo alquilás?</span><span class="d">Seis preguntas para verte frente a los 388 encuestados.</span></span><span class="para">Inquilinos, celular</span></a></li>
+    <li><a href="03-con-ley-sin-ley/index.html"><span class="n">03</span><span><span class="t">Con ley / sin ley</span><span class="d">Qué cambió y qué no entre 2023 y 2026, y qué dicen quienes alquilan.</span></span><span class="para">Debate público</span></a></li>
+    <li><a href="04-entrar-quedarse-salir/index.html"><span class="n">04</span><span><span class="t">Entrar, quedarse, salir</span><span class="d">El recorrido del inquilino en tres etapas, con el nudo de cada una.</span></span><span class="para">Quienes deciden</span></a></li>
+    <li><a href="05-centro-de-datos/index.html"><span class="n">05</span><span><span class="t">Centro de datos y prensa</span><span class="d">Todas las series del reporte, con cita lista y descarga.</span></span><span class="para">Periodistas e investigación</span></a></li>
+    <li><a href="06-edificio-3d/index.html"><span class="n">06</span><span><span class="t">100 ventanas</span><span class="d">Un edificio en 3D donde cada ventana es 1 de cada 100 encuestados.</span></span><span class="para">3D · impacto visual</span></a></li>
+    <li><a href="07-departamento-3d/index.html"><span class="n">07</span><span><span class="t">El departamento de 2 ambientes</span><span class="d">Maqueta 3D que se recorre en tres etapas: entrar, quedarse, salir.</span></span><span class="para">3D · recorrido</span></a></li>
+  </ol>
+  <footer>Fuente: 7mo Sondeo de alquileres, Observatorio Data Encuentro. 388 casos, febrero a abril de 2026, muestra no probabilística.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de datos · 7mo Sondeo de alquileres en la ciudad de Santa Fe (2026)</title>
+  <meta name="description" content="Todas las cifras del 7mo Sondeo de alquileres del Observatorio Data Encuentro (Santa Fe, 2026), figura por figura: para consultar, citar con fuente y descargar en CSV o JSON. 388 casos, muestra no probabilística.">
+  <!-- Sin logo de marca: ícono vacío para que el navegador no pida un favicon.ico que no existe -->
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <div class="franja">
+    <p class="franja__rotulo">/ DATA ENCUENTRO / ALQUILERES / CENTRO DE DATOS /</p>
+    <p class="franja__aviso">Prototipo de divulgación no oficial</p>
+  </div>
+
+  <div class="marco">
+
+    <aside class="lateral" aria-label="Índice y herramientas">
+      <p class="lateral__titulo">Centro de datos<span>7mo Sondeo de alquileres · 2026</span></p>
+
+      <div class="buscador">
+        <label class="rotulo" for="filtro">Filtrar figuras</label>
+        <div class="buscador__campo">
+          <input id="filtro" type="search" autocomplete="off" spellcheck="false" placeholder="garantías, plazo, ingreso…" aria-describedby="filtro-estado">
+          <button id="filtro-limpiar" type="button" hidden>Limpiar</button>
+        </div>
+        <p id="filtro-estado" class="buscador__estado" role="status"></p>
+      </div>
+
+      <div class="saltar">
+        <label class="rotulo" for="ir-a">Ir a sección</label>
+        <select id="ir-a"></select>
+      </div>
+
+      <nav class="indice" aria-label="Secciones del reporte">
+        <p class="rotulo">Índice</p>
+        <ol id="indice-lista">
+          <li><a href="#perfil"><span class="indice__n">01</span><span class="indice__t">Quiénes respondieron</span></a></li>
+          <li><a href="#vivienda"><span class="indice__n">02</span><span class="indice__t">Hogar y vivienda</span></a></li>
+          <li><a href="#contrato"><span class="indice__n">03</span><span class="indice__t">Contrato</span></a></li>
+          <li><a href="#pago"><span class="indice__n">04</span><span class="indice__t">Pago del alquiler</span></a></li>
+          <li><a href="#problemas"><span class="indice__n">05</span><span class="indice__t">Problemáticas</span></a></li>
+          <li><a href="#ley"><span class="indice__n">06</span><span class="indice__t">Ley de Alquileres</span></a></li>
+          <li><a href="#futuro"><span class="indice__n">07</span><span class="indice__t">Expectativas</span></a></li>
+          <li><a href="#censo"><span class="indice__n">08</span><span class="indice__t">Contexto censal</span></a></li>
+          <li><a href="#comparacion2023"><span class="indice__n">09</span><span class="indice__t">Comparación con 2023</span></a></li>
+          <li><a href="#conclusiones"><span class="indice__n">10</span><span class="indice__t">Conclusiones</span></a></li>
+          <li class="indice__anexo"><a href="#metodologia"><span class="indice__n">—</span><span class="indice__t">Metodología, autoría y descargas</span></a></li>
+        </ol>
+      </nav>
+
+      <div class="lateral__leyenda" aria-label="Tipos de dato">
+        <p class="rotulo">Tipo de dato</p>
+        <ul class="leyenda leyenda--compacta">
+          <li><span class="muestra muestra--pub" aria-hidden="true"></span>Dato publicado</li>
+          <li><span class="muestra muestra--aprox" aria-hidden="true"></span>Aproximado</li>
+          <li><span class="muestra muestra--deriv" aria-hidden="true"></span>Elaboración propia</li>
+          <li><span class="muestra muestra--aviso" aria-hidden="true"></span>Advertencia</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="contenido">
+
+      <header class="portada">
+        <p class="rotulo portada__rotulo">Centro de datos y prensa · <span data-dato="ficha.edicion">Reporte 2026</span> · <span data-dato="ficha.fuente">Observatorio Data Encuentro</span></p>
+        <h1 data-dato="ficha.titulo">7mo Sondeo de alquileres en la ciudad de Santa Fe</h1>
+        <p class="portada__bajada">Todas las cifras del reporte, figura por figura, para consultar, citar con su fuente y descargar. Cada figura dice de dónde sale el dato: si lo publica el reporte, si es aproximado o si es una suma hecha acá.</p>
+
+        <dl class="ficha" aria-label="Ficha metodológica">
+          <div><dt>Casos</dt><dd><span data-dato="ficha.casos">388</span> inquilinos encuestados</dd></div>
+          <div><dt>Relevamiento</dt><dd data-dato="ficha.relevamiento">febrero a abril de 2026</dd></div>
+          <div><dt>Muestra</dt><dd>No probabilística</dd></div>
+          <div><dt>Instrumento</dt><dd>Cuestionario virtual autoadministrado</dd></div>
+          <div><dt>Contenido</dt><dd><span id="total-figuras">36</span> figuras en 9 secciones</dd></div>
+        </dl>
+
+        <section class="claves" aria-labelledby="claves-t">
+          <h2 id="claves-t" class="rotulo">Cifras clave, listas para citar</h2>
+          <ul id="claves-lista" class="claves__lista"></ul>
+        </section>
+
+        <section class="lectura" aria-labelledby="lectura-t">
+          <h2 id="lectura-t" class="rotulo">Cómo leer los datos</h2>
+          <ul class="leyenda">
+            <li>
+              <span class="muestra muestra--pub" aria-hidden="true"></span>
+              <p><strong>Dato publicado.</strong> El valor figura con número en el reporte. Barra llena.</p>
+            </li>
+            <li>
+              <span class="muestra muestra--aprox" aria-hidden="true"></span>
+              <p><strong>Aproximado.</strong> Leído del eje de un gráfico que no trae el número. Barra rayada y valor con «aprox.».</p>
+            </li>
+            <li>
+              <span class="muestra muestra--deriv" aria-hidden="true"></span>
+              <p><strong>Elaboración propia sobre el reporte.</strong> Suma de categorías publicadas, hecha acá. Barra vacía con borde punteado.</p>
+            </li>
+            <li>
+              <span class="muestra muestra--aviso" aria-hidden="true"></span>
+              <p><strong>Advertencia.</strong> Dato a confirmar con los autores, nombre inferido o base muy chica. No lo tomes como certeza.</p>
+            </li>
+          </ul>
+          <p class="lectura__escala">Todas las barras de porcentaje usan la misma escala, de 0 a 100%, para que se puedan comparar entre figuras. Los porcentajes hablan de quienes respondieron el sondeo, no del total de inquilinos de la ciudad.</p>
+        </section>
+
+        <div class="descargas">
+          <p class="rotulo">Llevate todo</p>
+          <div class="descargas__botones">
+            <button type="button" class="boton" data-descarga="csv">Descargar todo en CSV</button>
+            <button type="button" class="boton" data-descarga="json">Descargar todo en JSON</button>
+            <!-- TODO: URL pública del PDF -->
+            <a class="enlace-pdf" href="#">Reporte completo (PDF)</a>
+          </div>
+        </div>
+      </header>
+
+      <noscript>
+        <p class="sin-js">Las figuras de este centro de datos se arman en el navegador a partir del archivo <code>datos.js</code>. Activá JavaScript para verlas, o abrí ese archivo: ahí están todas las cifras.</p>
+      </noscript>
+
+      <div id="secciones"></div>
+      <p id="sin-resultados" class="sin-resultados" hidden>Ninguna figura coincide con ese texto. Probá con otra palabra o <button type="button" id="sin-resultados-limpiar">limpiá el filtro</button>.</p>
+
+      <section class="seccion seccion--texto" id="conclusiones" aria-labelledby="conclusiones-t">
+        <header class="seccion__cab">
+          <p class="seccion__n" aria-hidden="true">10</p>
+          <div>
+            <h2 id="conclusiones-t">Conclusiones</h2>
+            <p class="seccion__intro">Las cinco conclusiones del reporte, tal como las resume el Observatorio.</p>
+          </div>
+        </header>
+        <ol id="conclusiones-lista" class="conclusiones"></ol>
+      </section>
+
+      <section class="seccion seccion--texto" id="metodologia" aria-labelledby="metodologia-t">
+        <header class="seccion__cab">
+          <p class="seccion__n" aria-hidden="true">—</p>
+          <div>
+            <h2 id="metodologia-t">Metodología, autoría y descargas</h2>
+            <p class="seccion__intro">Qué es el sondeo, a quiénes describe y qué significan las marcas de este centro de datos.</p>
+          </div>
+        </header>
+
+        <div class="anexo">
+          <div class="anexo__bloque">
+            <h3>Ficha técnica</h3>
+            <dl class="tecnica">
+              <div><dt>Estudio</dt><dd><span data-dato="ficha.titulo">7mo Sondeo de alquileres en la ciudad de Santa Fe</span>. <span data-dato="ficha.edicion">Reporte 2026</span>.</dd></div>
+              <div><dt>Realiza</dt><dd><span data-dato="ficha.fuente">Observatorio Data Encuentro</span>, de Encuentro Santa Fe, organización sin fines de lucro.</dd></div>
+              <div><dt>Casos</dt><dd><span data-dato="ficha.casos">388</span> inquilinos de la ciudad de Santa Fe.</dd></div>
+              <div><dt>Relevamiento</dt><dd data-dato="ficha.relevamiento">febrero a abril de 2026</dd></div>
+              <div><dt>Método</dt><dd data-dato="ficha.metodo">Cuestionario autoadministrado en formato virtual. Muestra no probabilística: describe a quienes respondieron y permite comparar tendencias, sin representatividad estadística del total de inquilinos de Santa Fe.</dd></div>
+              <div><dt>Serie</dt><dd data-dato="ficha.serie">Séptimo sondeo; la serie se documenta desde 2019. Relevamiento anterior: 2023.</dd></div>
+              <div><dt>Autoría</dt><dd><ul id="autoria" class="autoria"></ul></dd></div>
+            </dl>
+          </div>
+
+          <div class="anexo__bloque">
+            <h3>A quiénes describe</h3>
+            <p>Los porcentajes describen a quienes respondieron el cuestionario. No se pueden proyectar al total de inquilinos de la ciudad. <span id="sesgo-muestra"></span></p>
+            <p>Por eso acá se habla de «los encuestados» o de «quienes respondieron», y las citas listas para copiar llevan siempre la cantidad de casos y el tipo de muestra.</p>
+
+            <h3>Qué significan las marcas</h3>
+            <ul class="marcas-explicadas">
+              <li><strong>Dato publicado:</strong> el número aparece escrito en el reporte.</li>
+              <li><strong>Aproximado:</strong> el reporte muestra un gráfico sin etiqueta numérica y el valor se leyó del eje. Sirve para ordenar y dar proporción, no para citar con precisión.</li>
+              <li><strong>Elaboración propia sobre el reporte:</strong> suma de categorías que el reporte publica por separado. La cuenta está a la vista en cada figura.</li>
+              <li><strong>Advertencia:</strong> duda a confirmar con los autores (por ejemplo, los nombres de los distritos, que el mapa del reporte no rotula) o base muy chica.</li>
+            </ul>
+          </div>
+
+          <div class="anexo__bloque">
+            <h3>Cómo citar</h3>
+            <p>Cada figura tiene su botón «Copiar cita». Si citás el estudio en general, podés usar esta referencia:</p>
+            <p class="cita-general" id="cita-general"></p>
+            <button type="button" class="boton boton--chico" id="copiar-cita-general">Copiar referencia</button>
+
+            <h3>Descargas</h3>
+            <p>Los archivos se generan en tu navegador, sin conexión. El CSV va separado por punto y coma, con decimales con coma y codificación UTF-8: abre directo en Excel y en planillas configuradas en español. El JSON trae los números sin formato y todas las notas.</p>
+            <div class="descargas__botones">
+              <button type="button" class="boton" data-descarga="csv">Descargar todo en CSV</button>
+              <button type="button" class="boton" data-descarga="json">Descargar todo en JSON</button>
+              <!-- TODO: URL pública del PDF -->
+              <a class="enlace-pdf" href="#">Reporte completo (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pie">
+        <p class="rotulo">/ DATA ENCUENTRO / ALQUILERES / CENTRO DE DATOS /</p>
+        <p>Prototipo de divulgación no oficial. Las cifras son del <span data-dato="ficha.titulo">7mo Sondeo de alquileres en la ciudad de Santa Fe</span> (<span data-dato="ficha.fuente">Observatorio Data Encuentro</span>, 2026): <span data-dato="ficha.casos">388</span> casos, muestra no probabilística, relevamiento de <span data-dato="ficha.relevamiento">febrero a abril de 2026</span>.</p>
+        <p class="pie__versiones"><a href="../index.html">Ver las siete versiones</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <p id="estado" class="estado" role="status" aria-live="polite"></p>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

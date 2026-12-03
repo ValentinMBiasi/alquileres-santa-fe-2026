@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El 95% paga. Mirá a costa de qué. | Alquileres en Santa Fe, 2026</title>
+<meta name="description" content="El 95,1% de quienes respondieron el 7mo Sondeo de alquileres de la ciudad de Santa Fe está al día. Un relato en un edificio de 100 ventanas sobre lo que cuesta sostener ese pago. Prototipo de divulgación no oficial.">
+<meta name="theme-color" content="#004a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23011c20'/%3E%3Cpath d='M5 5h9v10H5zM18 5h9v10h-9zM5 18h9v10H5z' fill='%23b3e0e3'/%3E%3Cpath d='M18 18h9v10h-9z' fill='%23d8232a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700&amp;family=Chivo+Mono:wght@400;500&amp;family=Saira+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="saltar" href="#paso-1">Saltar al relato</a>
+
+<p class="proto">Prototipo de divulgación no oficial <span class="proto__sep" aria-hidden="true">/</span> Datos: 7mo Sondeo de alquileres, Observatorio Data Encuentro</p>
+
+<header class="portada">
+  <p class="portada__rotulo">/ Data Encuentro / Alquileres / Santa Fe 2026 /</p>
+  <h1 class="portada__titulo">
+    <span class="portada__a">El <span data-d="pago.serieAlDia.2.alDia" data-f="pct0">95%</span> paga.</span>
+    <span class="portada__b"><span>Mirá a costa de qué.</span></span>
+  </h1>
+  <p class="portada__bajada"><span data-d="ficha.casos" data-f="num">388</span> personas que alquilan en la ciudad de Santa Fe contaron cómo hacen para pagar. Acá sus respuestas viven en un edificio de 100 ventanas: cada ventana es 1 de cada 100.</p>
+  <a class="portada__ir" href="#paso-1">
+    <span>Empezá a bajar</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+  </a>
+
+  <!-- Solo en pantallas anchas: el mismo edificio del relato, quieto. Lo dibuja app.js. -->
+  <figure class="portada__fig">
+    <figcaption>
+      <ul class="clave__lista portada__clave">
+        <li class="clave__fila"><span class="mues mues--luz" aria-hidden="true"></span><span><b data-d="pago.serieAlDia.2.alDia" data-f="num">95</b> de cada 100 están al día</span></li>
+        <li class="clave__fila"><span class="mues mues--rojo" aria-hidden="true"></span><span><b data-d="pago.serieAlDia.2.debe" data-f="num">5</b> de cada 100 deben el alquiler</span></li>
+      </ul>
+    </figcaption>
+    <div class="portada__ed" id="portada-ed" role="img" aria-label="Edificio de 100 ventanas: 95 con la luz prendida y 5 en rojo."></div>
+  </figure>
+</header>
+
+<main id="relato">
+
+  <div class="relato">
+
+    <!-- Escena fija: el edificio de las 100 ventanas. La dibuja app.js. -->
+    <div class="escena" id="escena">
+      <div class="escena__barra">
+        <p class="escena__rotulo" id="escena-rotulo" aria-hidden="true">/ 01 / El dato que tranquiliza</p>
+        <div class="escena__nav" role="group" aria-label="Moverse por el relato">
+          <button type="button" class="escena__btn" id="btn-ant" aria-label="Paso anterior" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+          </button>
+          <span class="escena__cuenta" id="escena-cuenta" aria-hidden="true">01 / 08</span>
+          <button type="button" class="escena__btn" id="btn-sig" aria-label="Paso siguiente">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="escena__cuerpo">
+        <div class="edificio" id="edificio" role="img" aria-label="Edificio de 100 ventanas. Cada ventana representa 1 de cada 100 respuestas."></div>
+        <div class="clave" id="clave"></div>
+      </div>
+    </div>
+
+    <div class="pasos">
+
+      <noscript>
+        <p class="sin-js">Con JavaScript activado, un edificio de 100 ventanas acompaña este relato y cambia en cada paso. Sin él, todas las cifras están igual en el texto.</p>
+      </noscript>
+
+      <!-- 01 -->
+      <article class="paso paso--cap" id="paso-1" data-estado="aldia" data-cap="01" data-tit="El dato que tranquiliza">
+        <p class="rotulo">/ 01 / El dato que tranquiliza</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="pago.ultimoPago.0.v" data-f="pct">95,1%</span></span>
+          <span class="dice">de quienes respondieron está al día con el alquiler.</span>
+        </h2>
+        <p>De cada 100, <span data-d="pago.serieAlDia.2.alDia" data-f="num">95</span> no deben nada. El alquiler es lo último que se resigna.</p>
+        <p class="chico">El resto debe: <span data-d="pago.ultimoPago.1.v" data-f="pct">4,6%</span> hasta dos meses y <span data-d="pago.ultimoPago.2.v" data-f="pct">0,3%</span> más de dos meses.</p>
+      </article>
+
+      <!-- 02 -->
+      <article class="paso paso--cap" id="paso-2" data-estado="mitad" data-cap="02" data-tit="El costo">
+        <p class="rotulo">/ 02 / El costo</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="pago.mitadOMas.v" data-f="pct">53,6%</span></span>
+          <span class="dice">destina la mitad o más de sus ingresos a pagar el alquiler.</span>
+        </h2>
+        <p>Para más de la mitad de quienes respondieron, medio sueldo, o más, se va en el techo.</p>
+        <p class="marca">Elaboración propia sobre el reporte: suma de tres tramos (<span data-d="pago.proporcionIngresos.3.v" data-f="pct">25,7%</span> + <span data-d="pago.proporcionIngresos.4.v" data-f="pct">17,3%</span> + <span data-d="pago.proporcionIngresos.5.v" data-f="pct">10,6%</span>). El texto del reporte lo redondea en 53%.</p>
+      </article>
+
+      <article class="paso" id="paso-2b" data-estado="tramos" data-cap="02" data-tit="El costo">
+        <h3 class="titular">
+          <span class="dice dice--sola">Ahora cada ventana es un sueldo.</span>
+        </h3>
+        <p>La parte roja es lo que se lleva el alquiler. La celeste, lo que queda para todo lo demás.</p>
+        <p class="lista-tit">Qué parte de sus ingresos destina al alquiler quien respondió</p>
+        <ol class="tramos">
+          <li><b data-d="pago.proporcionIngresos.5.v" data-f="pct">10,6%</b> <span data-d="pago.proporcionIngresos.5.k" data-f="txt">Más de tres cuartas partes (más del 75%)</span></li>
+          <li><b data-d="pago.proporcionIngresos.4.v" data-f="pct">17,3%</b> <span data-d="pago.proporcionIngresos.4.k" data-f="txt">Entre la mitad y tres cuartas partes</span></li>
+          <li><b data-d="pago.proporcionIngresos.3.v" data-f="pct">25,7%</b> <span data-d="pago.proporcionIngresos.3.k" data-f="txt">La mitad (50%)</span></li>
+          <li><b data-d="pago.proporcionIngresos.2.v" data-f="pct">30,4%</b> <span data-d="pago.proporcionIngresos.2.k" data-f="txt">Entre un tercio y la mitad (entre 30 y 50%)</span></li>
+          <li><b data-d="pago.proporcionIngresos.1.v" data-f="pct">12,5%</b> <span data-d="pago.proporcionIngresos.1.k" data-f="txt">Menos de un tercio (menos del 30%)</span></li>
+          <li><b data-d="pago.proporcionIngresos.0.v" data-f="pct">3,5%</b> <span data-d="pago.proporcionIngresos.0.k" data-f="txt">No me hago cargo del pago del alquiler</span></li>
+        </ol>
+        <p class="marca">En el edificio, la altura del rojo es ilustrativa: marca el tramo que eligió cada grupo, no un valor exacto.</p>
+      </article>
+
+      <article class="paso" id="paso-2c" data-estado="tercio" data-cap="02" data-tit="El costo">
+        <h3 class="titular">
+          <span class="cifra"><span data-d="pago.masDeUnTercio.v" data-f="pct">84,0%</span></span>
+          <span class="dice">destina más de un tercio de sus ingresos al alquiler.</span>
+        </h3>
+        <p>Un tercio del ingreso es el umbral habitual de asequibilidad. Solo <span data-d="pago.proporcionIngresos.1.v" data-f="pct">12,5%</span> de quienes respondieron queda por debajo.</p>
+        <p class="marca">Elaboración propia sobre el reporte: suma de cuatro tramos (<span data-d="pago.proporcionIngresos.2.v" data-f="pct">30,4%</span> + <span data-d="pago.proporcionIngresos.3.v" data-f="pct">25,7%</span> + <span data-d="pago.proporcionIngresos.4.v" data-f="pct">17,3%</span> + <span data-d="pago.proporcionIngresos.5.v" data-f="pct">10,6%</span>).</p>
+      </article>
+
+      <!-- 03 -->
+      <article class="paso paso--cap" id="paso-3" data-estado="dificil" data-cap="03" data-tit="Cada vez cuesta más">
+        <p class="rotulo">/ 03 / Cada vez cuesta más</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="pago.vsFeb2025.0.v" data-f="pct">73,2%</span></span>
+          <span class="dice">dice que hoy le cuesta más pagar el alquiler que en febrero de 2025.</span>
+        </h2>
+        <p>Para <span data-d="pago.vsFeb2025.1.v" data-f="pct">22,8%</span> es igual. Solo a <span data-d="pago.vsFeb2025.2.v" data-f="pct">4,1%</span> le resulta más fácil.</p>
+        <p>En 2023, el grupo mayoritario destinaba entre un tercio y la mitad de sus ingresos al alquiler. Hoy ese mismo grupo destina la mitad o más.</p>
+        <p class="marca">El reporte no publica el porcentaje exacto de 2023.</p>
+      </article>
+
+      <!-- 04 -->
+      <article class="paso paso--cap" id="paso-4" data-estado="recorte" data-cap="04" data-tit="Qué se recorta">
+        <p class="rotulo">/ 04 / Qué se recorta</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="pago.recorto.0.v" data-f="pct">82,4%</span></span>
+          <span class="dice">recortó otros gastos para poder pagar el alquiler.</span>
+        </h2>
+        <p>Son 8 de cada 10. Lo primero que se ajusta es el consumo en general. Después, la tarjeta de crédito.</p>
+        <figure class="ranking">
+          <figcaption class="lista-tit">Qué recortaron. Menciones, respuesta múltiple. Valores aproximados: están leídos del eje del gráfico del reporte, que no publica el número exacto.</figcaption>
+          <ol class="ranking__lista" id="ranking">
+            <li data-w="pago.recortes.items.0.v" style="--v:272"><span class="ranking__k" data-d="pago.recortes.items.0.k" data-f="txt">Ajustar el consumo en general</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.0.v" data-f="num">272</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.1.v" style="--v:159"><span class="ranking__k" data-d="pago.recortes.items.1.k" data-f="txt">Tarjeta de crédito</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.1.v" data-f="num">159</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.2.v" style="--v:80"><span class="ranking__k" data-d="pago.recortes.items.2.k" data-f="txt">Telefonía, internet y cable</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.2.v" data-f="num">80</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.3.v" style="--v:48"><span class="ranking__k" data-d="pago.recortes.items.3.k" data-f="txt">Cuotas de créditos o préstamos</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.3.v" data-f="num">48</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.4.v" style="--v:27"><span class="ranking__k" data-d="pago.recortes.items.4.k" data-f="txt">Otros impuestos, tasas y patentes</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.4.v" data-f="num">27</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.5.v" style="--v:22"><span class="ranking__k" data-d="pago.recortes.items.5.k" data-f="txt">Servicios básicos (luz, agua, gas)</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.5.v" data-f="num">22</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.6.v" style="--v:22"><span class="ranking__k" data-d="pago.recortes.items.6.k" data-f="txt">Ocio y recreación</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.6.v" data-f="num">22</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.7.v" style="--v:17"><span class="ranking__k" data-d="pago.recortes.items.7.k" data-f="txt">Alimentos</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.7.v" data-f="num">17</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.8.v" style="--v:10"><span class="ranking__k" data-d="pago.recortes.items.8.k" data-f="txt">Indumentaria</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.8.v" data-f="num">10</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.9.v" style="--v:9"><span class="ranking__k" data-d="pago.recortes.items.9.k" data-f="txt">Expensas</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.9.v" data-f="num">9</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.10.v" style="--v:7"><span class="ranking__k" data-d="pago.recortes.items.10.k" data-f="txt">Salud</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.10.v" data-f="num">7</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+            <li data-w="pago.recortes.items.11.v" style="--v:6"><span class="ranking__k" data-d="pago.recortes.items.11.k" data-f="txt">Transporte</span><span class="ranking__v">aprox. <span data-d="pago.recortes.items.11.v" data-f="num">6</span></span><span class="ranking__barra" aria-hidden="true"></span></li>
+          </ol>
+        </figure>
+      </article>
+
+      <!-- 05 -->
+      <article class="paso paso--cap" id="paso-5" data-estado="d2020" data-cap="05" data-tit="La grieta en el 95%">
+        <p class="rotulo">/ 05 / La grieta en el 95%</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="pago.serieAlDia.0.debe" data-f="pct0">12%</span></span>
+          <span class="dice">debía el alquiler en 2020, en plena pandemia de COVID-19.</span>
+        </h2>
+        <p>Para ver la grieta hay que mirar para atrás. Este es el punto de partida.</p>
+      </article>
+
+      <article class="paso" id="paso-5b" data-estado="d2023" data-cap="05" data-tit="La grieta en el 95%">
+        <h3 class="titular">
+          <span class="cifra"><span data-d="pago.serieAlDia.1.debe" data-f="pct0">2%</span></span>
+          <span class="dice">debía el alquiler en 2023.</span>
+        </h3>
+        <p>Casi todo el edificio volvió al celeste: <span data-d="pago.serieAlDia.1.alDia" data-f="pct0">98%</span> estaba al día.</p>
+      </article>
+
+      <article class="paso" id="paso-5c" data-estado="d2026" data-cap="05" data-tit="La grieta en el 95%">
+        <h3 class="titular">
+          <span class="cifra"><span data-d="pago.serieAlDia.2.debe" data-f="pct0">5%</span></span>
+          <span class="dice">debe el alquiler en 2026.</span>
+        </h3>
+        <p>Sigue siendo una minoría. Pero quienes deben pasaron de <span data-d="pago.serieAlDia.1.debe" data-f="pct0">2%</span> en 2023 a <span data-d="pago.serieAlDia.2.debe" data-f="pct0">5%</span> en 2026. En el 95% que paga ya hay una grieta.</p>
+      </article>
+
+      <!-- 06 -->
+      <article class="paso paso--cap" id="paso-6" data-estado="caida" data-cap="06" data-tit="Los que se cayeron">
+        <p class="rotulo">/ 06 / Los que se cayeron</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="contrato.dejaronDeAlquilar.totalPct" data-f="pct">4,9%</span></span>
+          <span class="dice">dejó de alquilar respecto del año anterior. Son unas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="num">19</span> personas.</span>
+        </h2>
+        <p class="aviso"><strong>Ojo con este dato.</strong> <span data-d="contrato.dejaronDeAlquilar.advertencia" data-f="txt">Base muy chica (unas 19 personas). Sirve como señal, no como titular.</span></p>
+        <figure class="motivos">
+          <figcaption class="lista-tit">Por qué dejaron de alquilar. Porcentajes sobre esas <span data-d="contrato.dejaronDeAlquilar.casosAprox" data-f="num">19</span> personas, aprox.</figcaption>
+          <div class="motivos__barra" aria-hidden="true">
+            <span class="motivos__a" data-w="contrato.dejaronDeAlquilar.motivos.0.v" style="--v:68.4"></span>
+            <span class="motivos__b" data-w="contrato.dejaronDeAlquilar.motivos.1.v" style="--v:31.6"></span>
+          </div>
+          <ul class="motivos__lista">
+            <li class="motivos__li motivos__li--a"><b data-d="contrato.dejaronDeAlquilar.motivos.0.v" data-f="pct">68,4%</b> <span data-d="contrato.dejaronDeAlquilar.motivos.0.k" data-f="txt">Imposibilidad de seguir pagando</span></li>
+            <li class="motivos__li motivos__li--b"><b data-d="contrato.dejaronDeAlquilar.motivos.1.v" data-f="pct">31,6%</b> <span data-d="contrato.dejaronDeAlquilar.motivos.1.k" data-f="txt">Mudanza a una casa propia o prestada (incluye volver a la casa familiar)</span></li>
+          </ul>
+        </figure>
+      </article>
+
+      <!-- 07 -->
+      <article class="paso paso--cap" id="paso-7" data-estado="plazo" data-cap="07" data-tit="Por qué no hay salida fácil">
+        <p class="rotulo">/ 07 / Por qué no hay salida fácil</p>
+        <h2 class="titular">
+          <span class="cifra"><span data-d="contrato.plazo.3.v" data-f="pct">63,3%</span></span>
+          <span class="dice">tiene un contrato de 2 años.</span>
+        </h2>
+        <p>En 2023, el plazo más frecuente era de <span data-d="comparacion2023.0.y2023" data-f="txt">3 años</span>. Después de la derogación de la Ley de Alquileres hay más oferta, pero los contratos se acortaron.</p>
+      </article>
+
+      <article class="paso" id="paso-7b" data-estado="actualiza" data-cap="07" data-tit="Por qué no hay salida fácil">
+        <h3 class="titular">
+          <span class="cifra"><span data-d="contrato.actualizaCada4MesesOMenos.v" data-f="pct">79,9%</span></span>
+          <span class="dice">actualiza el precio del alquiler cada cuatro meses o menos.</span>
+        </h3>
+        <p>Lo más común es el ajuste trimestral (<span data-d="contrato.frecuenciaActualizacion.2.v" data-f="pct">47,2%</span>). Más oferta, menos previsibilidad.</p>
+        <p class="marca">Elaboración propia sobre el reporte: mensual (<span data-d="contrato.frecuenciaActualizacion.0.v" data-f="pct">4,3%</span>) + bimestral (<span data-d="contrato.frecuenciaActualizacion.1.v" data-f="pct">0,5%</span>) + trimestral (<span data-d="contrato.frecuenciaActualizacion.2.v" data-f="pct">47,2%</span>) + cuatrimestral (<span data-d="contrato.frecuenciaActualizacion.3.v" data-f="pct">27,9%</span>).</p>
+      </article>
+
+      <article class="paso" id="paso-7c" data-estado="garantias" data-cap="07" data-tit="Por qué no hay salida fácil">
+        <h3 class="titular">
+          <span class="cifra"><span data-d="problemas.principal.0.v" data-f="pct">31,7%</span></span>
+          <span class="dice">señala las garantías como el principal problema para alquilar.</span>
+        </h3>
+        <p>Es la barrera de entrada, igual que en 2023. Le siguen los precios (<span data-d="problemas.principal.1.v" data-f="pct">27,4%</span>) y los requisitos y abusos de inmobiliarias (<span data-d="problemas.principal.2.v" data-f="pct">16,5%</span>). Quedarse es difícil. Entrar a otro alquiler, también.</p>
+      </article>
+
+      <article class="paso" id="paso-7d" data-estado="futuro" data-cap="07" data-tit="Por qué no hay salida fácil">
+        <h3 class="titular">
+          <span class="cifra"><span data-d="futuro.expectativa5Anios.1.v" data-f="pct">35,8%</span></span>
+          <span class="dice">espera vivir en una vivienda propia dentro de cinco años.</span>
+        </h3>
+        <p>Pero <span data-d="futuro.expectativa5Anios.0.v" data-f="pct">56,4%</span> proyecta seguir alquilando.</p>
+        <p>Y hay una paradoja: la vía más mencionada para llegar a la casa propia es el crédito hipotecario (aprox. <span data-d="futuro.medios.items.0.v" data-f="num">89</span> menciones, respuesta múltiple), que es la que hoy presenta mayores restricciones de acceso.</p>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- 08 Cierre -->
+  <section class="cierre" id="cierre" aria-labelledby="cierre-rotulo">
+    <div class="cierre__in">
+      <p class="rotulo rotulo--claro" id="cierre-rotulo">/ 08 / Cierre</p>
+      <svg class="cierre__casa" viewBox="0 0 56 60" width="56" height="60" aria-hidden="true" focusable="false">
+        <path d="M0 20 L28 2 L56 20 Z" fill="#2fa3ad"/>
+        <rect x="8" y="22" width="40" height="38" fill="#2fa3ad"/>
+      </svg>
+      <blockquote class="cierre__frase">
+        <p data-d="conclusiones.4" data-f="txt">El sueño de la casa propia persiste en poco más de un tercio de los encuestados, pero hay que allanar el camino.</p>
+        <footer>Conclusiones del reporte, Observatorio Data Encuentro</footer>
+      </blockquote>
+
+      <h2 class="cierre__sub">Las otras conclusiones del reporte</h2>
+      <ol class="cierre__lista">
+        <li data-d="conclusiones.0" data-f="txt">El alquiler en Santa Fe es, de modo creciente, la estrategia residencial para acceder a una vivienda. Crecen la inquilinización y los hogares unipersonales que alquilan.</li>
+        <li data-d="conclusiones.1" data-f="txt">El alquiler pasó de ser un gasto central a ser el gasto dominante del presupuesto familiar: 8 de cada 10 encuestados recortó otros gastos para poder pagar.</li>
+        <li data-d="conclusiones.2" data-f="txt">Tras la derogación de la ley aumentó la oferta de inmuebles, pero los plazos se acortaron y las actualizaciones se volvieron más frecuentes.</li>
+        <li data-d="conclusiones.3" data-f="txt">Lo que no cambió son las barreras de ingreso: las garantías siguen siendo el principal obstáculo. Permanecer en el alquiler es difícil y acceder se complejiza.</li>
+      </ol>
+
+      <p class="cierre__pdf">
+        <!-- TODO: URL pública del PDF -->
+        <a class="enlace-pdf" href="#">Reporte completo (PDF)</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="ficha" id="ficha" aria-labelledby="ficha-tit">
+    <div class="ficha__in">
+      <p class="rotulo">/ Ficha metodológica /</p>
+      <h2 class="ficha__tit" id="ficha-tit">Cómo se hizo y cómo leerlo</h2>
+      <dl class="ficha__datos">
+        <div><dt>Casos</dt><dd><span data-d="ficha.casos" data-f="num">388</span> personas que alquilan en la ciudad de Santa Fe.</dd></div>
+        <div><dt>Relevamiento</dt><dd><span data-d="ficha.relevamiento" data-f="txt">febrero a abril de 2026</span>.</dd></div>
+        <div><dt>Método</dt><dd data-d="ficha.metodo" data-f="txt">Cuestionario autoadministrado en formato virtual. Muestra no probabilística: describe a quienes respondieron y permite comparar tendencias, sin representatividad estadística del total de inquilinos de Santa Fe.</dd></div>
+        <div><dt>Quiénes respondieron</dt><dd><span data-d="perfil.genero.0.v" data-f="pct">68,3%</span> son mujeres y <span data-d="perfil.ocupacion.0.v" data-f="pct">41,5%</span> tiene alguna relación laboral con el Estado. Por eso acá se habla de quienes respondieron y no del total de inquilinos de la ciudad.</dd></div>
+        <div><dt>Serie</dt><dd data-d="ficha.serie" data-f="txt">Séptimo sondeo; la serie se documenta desde 2019. Relevamiento anterior: 2023.</dd></div>
+        <div><dt>Fuente</dt><dd><span data-d="ficha.titulo" data-f="txt">7mo Sondeo de alquileres en la ciudad de Santa Fe</span>, <span data-d="ficha.edicion" data-f="txt">Reporte 2026</span>. <span data-d="ficha.fuente" data-f="txt">Observatorio Data Encuentro</span> (Encuentro Santa Fe). Autoría: <span data-d="ficha.autoria.0" data-f="txt">Franco Fantini (Magíster en Evaluación de Políticas Públicas)</span> y <span data-d="ficha.autoria.1" data-f="txt">Mercedes Gaggiamo (estudiante de Lic. en Sociología)</span>.</dd></div>
+        <div><dt>El edificio</dt><dd>Cada ventana representa 1 de cada 100 respuestas. Para dibujarlas, los porcentajes se redondean al entero: por eso <span data-d="pago.mitadOMas.v" data-f="pct">53,6%</span> se ve como 54 ventanas. La cifra exacta es siempre la del texto.</dd></div>
+        <div><dt>Marcas</dt><dd>"Elaboración propia sobre el reporte" indica sumas hechas para esta página sobre categorías que el reporte publica por separado. "Aprox." indica valores leídos del eje de un gráfico, sin etiqueta numérica.</dd></div>
+      </dl>
+
+      <details class="tabla">
+        <summary>Ver las cifras del edificio en una tabla</summary>
+        <div class="tabla__marco">
+          <table>
+            <caption>Porcentajes sobre quienes respondieron, salvo que se indique otra base.</caption>
+            <thead>
+              <tr><th scope="col">Dato</th><th scope="col">Valor</th></tr>
+            </thead>
+            <tbody>
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Último pago del alquiler</th></tr>
+              <tr><th scope="row" data-d="pago.ultimoPago.0.k" data-f="txt">Está al día</th><td data-d="pago.ultimoPago.0.v" data-f="pct">95,1%</td></tr>
+              <tr><th scope="row" data-d="pago.ultimoPago.1.k" data-f="txt">Debe hasta dos meses</th><td data-d="pago.ultimoPago.1.v" data-f="pct">4,6%</td></tr>
+              <tr><th scope="row" data-d="pago.ultimoPago.2.k" data-f="txt">Debe más de dos meses</th><td data-d="pago.ultimoPago.2.v" data-f="pct">0,3%</td></tr>
+
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Parte del ingreso que se va en el alquiler</th></tr>
+              <tr><th scope="row" data-d="pago.proporcionIngresos.5.k" data-f="txt">Más de tres cuartas partes (más del 75%)</th><td data-d="pago.proporcionIngresos.5.v" data-f="pct">10,6%</td></tr>
+              <tr><th scope="row" data-d="pago.proporcionIngresos.4.k" data-f="txt">Entre la mitad y tres cuartas partes</th><td data-d="pago.proporcionIngresos.4.v" data-f="pct">17,3%</td></tr>
+              <tr><th scope="row" data-d="pago.proporcionIngresos.3.k" data-f="txt">La mitad (50%)</th><td data-d="pago.proporcionIngresos.3.v" data-f="pct">25,7%</td></tr>
+              <tr><th scope="row" data-d="pago.proporcionIngresos.2.k" data-f="txt">Entre un tercio y la mitad (entre 30 y 50%)</th><td data-d="pago.proporcionIngresos.2.v" data-f="pct">30,4%</td></tr>
+              <tr><th scope="row" data-d="pago.proporcionIngresos.1.k" data-f="txt">Menos de un tercio (menos del 30%)</th><td data-d="pago.proporcionIngresos.1.v" data-f="pct">12,5%</td></tr>
+              <tr><th scope="row" data-d="pago.proporcionIngresos.0.k" data-f="txt">No me hago cargo del pago del alquiler</th><td data-d="pago.proporcionIngresos.0.v" data-f="pct">3,5%</td></tr>
+              <tr><th scope="row">La mitad o más (elaboración propia sobre el reporte)</th><td data-d="pago.mitadOMas.v" data-f="pct">53,6%</td></tr>
+              <tr><th scope="row">Más de un tercio (elaboración propia sobre el reporte)</th><td data-d="pago.masDeUnTercio.v" data-f="pct">84,0%</td></tr>
+
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Pagar hoy, comparado con febrero de 2025</th></tr>
+              <tr><th scope="row" data-d="pago.vsFeb2025.0.k" data-f="txt">Más difícil</th><td data-d="pago.vsFeb2025.0.v" data-f="pct">73,2%</td></tr>
+              <tr><th scope="row" data-d="pago.vsFeb2025.1.k" data-f="txt">Igual</th><td data-d="pago.vsFeb2025.1.v" data-f="pct">22,8%</td></tr>
+              <tr><th scope="row" data-d="pago.vsFeb2025.2.k" data-f="txt">Más fácil</th><td data-d="pago.vsFeb2025.2.v" data-f="pct">4,1%</td></tr>
+
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Recortó otros gastos para pagar el alquiler</th></tr>
+              <tr><th scope="row" data-d="pago.recorto.0.k" data-f="txt">Sí</th><td data-d="pago.recorto.0.v" data-f="pct">82,4%</td></tr>
+              <tr><th scope="row" data-d="pago.recorto.1.k" data-f="txt">No</th><td data-d="pago.recorto.1.v" data-f="pct">17,6%</td></tr>
+
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Debe el alquiler, por año de relevamiento</th></tr>
+              <tr><th scope="row">2020 (pandemia de COVID-19)</th><td data-d="pago.serieAlDia.0.debe" data-f="pct0">12%</td></tr>
+              <tr><th scope="row">2023</th><td data-d="pago.serieAlDia.1.debe" data-f="pct0">2%</td></tr>
+              <tr><th scope="row">2026</th><td data-d="pago.serieAlDia.2.debe" data-f="pct0">5%</td></tr>
+
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Dejaron de alquilar (base muy chica: unas 19 personas)</th></tr>
+              <tr><th scope="row">Dejó de alquilar respecto del año anterior</th><td data-d="contrato.dejaronDeAlquilar.totalPct" data-f="pct">4,9%</td></tr>
+              <tr><th scope="row">De ese grupo: por imposibilidad de seguir pagando</th><td data-d="contrato.dejaronDeAlquilar.motivos.0.v" data-f="pct">68,4%</td></tr>
+              <tr><th scope="row">De ese grupo: por mudanza a una casa propia o prestada</th><td data-d="contrato.dejaronDeAlquilar.motivos.1.v" data-f="pct">31,6%</td></tr>
+
+              <tr class="tabla__grupo"><th scope="colgroup" colspan="2">Contrato, problemas y futuro</th></tr>
+              <tr><th scope="row">Tiene contrato de 2 años</th><td data-d="contrato.plazo.3.v" data-f="pct">63,3%</td></tr>
+              <tr><th scope="row">Tiene contrato de 3 años</th><td data-d="contrato.plazo.5.v" data-f="pct">15,5%</td></tr>
+              <tr><th scope="row">Actualiza el precio cada cuatro meses o menos (elaboración propia sobre el reporte)</th><td data-d="contrato.actualizaCada4MesesOMenos.v" data-f="pct">79,9%</td></tr>
+              <tr><th scope="row">Principal problema: garantías requeridas</th><td data-d="problemas.principal.0.v" data-f="pct">31,7%</td></tr>
+              <tr><th scope="row">Principal problema: precios</th><td data-d="problemas.principal.1.v" data-f="pct">27,4%</td></tr>
+              <tr><th scope="row">En cinco años: vivir en una vivienda propia</th><td data-d="futuro.expectativa5Anios.1.v" data-f="pct">35,8%</td></tr>
+              <tr><th scope="row">En cinco años: seguir alquilando</th><td data-d="futuro.expectativa5Anios.0.v" data-f="pct">56,4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <p>Prototipo de divulgación no oficial, hecho a partir del reporte público del Observatorio Data Encuentro. No reemplaza al reporte.</p>
+  <p class="pie__rotulo">/ Data Encuentro / Alquileres / 7mo sondeo /</p>
+  <p class="pie__mas"><a href="../index.html">Ver las siete versiones</a></p>
+</footer>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

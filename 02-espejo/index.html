@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Y vos cómo alquilás? · Espejo del 7mo Sondeo de alquileres de Santa Fe</title>
+  <meta name="description" content="Respondé seis preguntas sobre tu alquiler y mirá, en el momento, dónde caés frente a los 388 inquilinos que respondieron el 7mo Sondeo de alquileres de Data Encuentro (Santa Fe, 2026). Nada se guarda ni se envía.">
+  <meta name="theme-color" content="#b41c20">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='8' fill='%23b41c20'/%3E%3Crect y='8' width='16' height='8' fill='%23b3e0e3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <p class="franja">Prototipo de divulgación no oficial</p>
+
+  <header class="barra">
+    <p class="rotulo">/ Data Encuentro / Alquileres /</p>
+    <p class="rotulo barra-der">7mo Sondeo / Santa Fe / 2026</p>
+  </header>
+
+  <main id="contenido">
+    <noscript>
+      <p class="aviso-nojs">Este espejo hace la comparación en tu navegador y necesita JavaScript activado. Sin JavaScript podés leer la ficha metodológica al pie de la página y el reporte completo.</p>
+    </noscript>
+
+    <!-- PORTADA -->
+    <section class="paso portada" id="paso-0" data-paso="0" aria-labelledby="titulo">
+      <div class="portada-arriba">
+        <div class="portada-in">
+          <p class="rot">/ Un espejo del 7mo Sondeo de alquileres /</p>
+          <p class="portada-bajada"><span data-cifra="ficha.casos">388</span> inquilinos de la ciudad de Santa Fe contaron cómo alquilan.</p>
+          <h1 class="titulon" id="titulo" tabindex="-1"><span class="l l1">¿Y vos</span> <span class="l l2">cómo</span> <span class="l l3">alquilás?</span></h1>
+        </div>
+      </div>
+      <div class="portada-abajo">
+        <div class="portada-in">
+          <div class="reflejo-caja" aria-hidden="true">
+            <p class="titulon titulon-reflejo"><span class="l l1">¿Y vos</span> <span class="l l2">cómo</span> <span class="l l3">alquilás?</span></p>
+          </div>
+          <ul class="promesa">
+            <li><b>6</b><span>preguntas</span></li>
+            <li><b>1</b><span>minuto</span></li>
+            <li><b>0</b><span>datos guardados o enviados</span></li>
+          </ul>
+          <p class="portada-texto">Respondé sobre tu alquiler y mirá, en el momento, dónde caés frente a quienes respondieron el sondeo. Nada se guarda ni se envía: la cuenta se hace en tu navegador y lo que escribís no sale de esta pantalla.</p>
+          <button type="button" class="btn btn-rojo btn-grande" id="btn-empezar">Empezar</button>
+          <p class="portada-pie">Podés saltear cualquier pregunta. La comparación es con quienes respondieron el sondeo, no con todos los inquilinos de la ciudad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS 1 A 6: las arma app.js con las cifras de datos.js -->
+    <div id="preguntas"></div>
+
+    <!-- CIERRE -->
+    <section class="paso cierre" id="paso-7" data-paso="7" aria-labelledby="t-7" hidden>
+      <div class="cierre-ficha">
+        <div class="cierre-in">
+          <p class="rot">/ Cierre / Tu ficha /</p>
+          <h2 id="t-7" tabindex="-1">Vos y el sondeo, lado a lado</h2>
+          <p class="cierre-bajada">La ficha está pensada para captura de pantalla. Abajo tenés un texto corto para compartir.</p>
+          <div id="ficha"></div>
+          <div class="compartir">
+            <div class="compartir-botones">
+              <button type="button" class="btn btn-claro" id="btn-compartir" hidden>Compartir</button>
+              <button type="button" class="btn btn-linea" id="btn-copiar">Copiar texto</button>
+            </div>
+            <p class="compartir-estado" id="compartir-estado" role="status"></p>
+            <p class="rot">/ El texto que se copia /</p>
+            <p class="compartir-texto" id="compartir-texto"></p>
+          </div>
+        </div>
+      </div>
+      <div class="cierre-hallazgos">
+        <div class="cierre-in">
+          <p class="rot">/ Reflejo / Lo que no viste en el recorrido /</p>
+          <h2>Cuatro datos más del sondeo</h2>
+          <div id="hallazgos"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Recorrido de preguntas" hidden>
+    <button type="button" class="btn btn-linea" id="btn-ant">Anterior</button>
+    <p class="prog" id="prog">
+      <span class="prog-txt" id="prog-txt"></span>
+      <span class="prog-marcas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </p>
+    <button type="button" class="btn btn-claro" id="btn-sig">Saltear</button>
+  </nav>
+
+  <footer class="pie" id="metodologia">
+    <div class="pie-in">
+      <p class="rot">/ Ficha metodológica /</p>
+      <h2>Con quiénes te estás comparando</h2>
+      <dl class="met">
+        <div>
+          <dt>Casos</dt>
+          <dd><span data-cifra="ficha.casos">388</span> inquilinos de la ciudad de Santa Fe que respondieron el cuestionario.</dd>
+        </div>
+        <div>
+          <dt>Relevamiento</dt>
+          <dd data-cifra="ficha.relevamiento" data-fmt="frase">Febrero a abril de 2026.</dd>
+        </div>
+        <div>
+          <dt>Método</dt>
+          <dd data-cifra="ficha.metodo">Cuestionario autoadministrado en formato virtual. Muestra no probabilística: describe a quienes respondieron y permite comparar tendencias, sin representatividad estadística del total de inquilinos de Santa Fe.</dd>
+        </div>
+        <div>
+          <dt>Quiénes respondieron</dt>
+          <dd>El <span data-cifra="perfil.genero.Femenino" data-fmt="pct">68,3%</span> de los encuestados son mujeres y el <span data-cifra="perfil.ocupacion.Cualquier relación laboral con el Estado" data-fmt="pct">41,5%</span> tiene alguna relación laboral con el Estado. Por eso cada cifra habla de quienes respondieron.</dd>
+        </div>
+        <div>
+          <dt>Serie</dt>
+          <dd data-cifra="ficha.serie">Séptimo sondeo; la serie se documenta desde 2019. Relevamiento anterior: 2023.</dd>
+        </div>
+        <div>
+          <dt>Fuente</dt>
+          <dd><span data-cifra="ficha.titulo">7mo Sondeo de alquileres en la ciudad de Santa Fe</span>. <span data-cifra="ficha.edicion">Reporte 2026</span>. <span data-cifra="ficha.fuente">Observatorio Data Encuentro</span>, Encuentro Santa Fe. Autoría: <span data-cifra="ficha.autoria" data-fmt="lista">Franco Fantini (Magíster en Evaluación de Políticas Públicas) y Mercedes Gaggiamo (estudiante de Lic. en Sociología)</span>.</dd>
+        </div>
+      </dl>
+      <p class="pie-pdf"><a href="#">Reporte completo (PDF)</a><!-- TODO: URL pública del PDF --></p>
+      <p class="pie-nota">Prototipo de divulgación no oficial. Esta página no guarda ni envía tus respuestas, y no da recomendaciones: solo pone lo que respondés al lado de los resultados del sondeo.</p>
+      <p class="pie-versiones"><a href="../index.html">Ver las siete versiones</a></p>
+    </div>
+  </footer>
+
+  <div class="sr" id="anuncio" role="status" aria-live="polite"></div>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

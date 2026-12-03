@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Con ley / sin ley: el alquiler en Santa Fe en el sondeo 2023 y en el sondeo 2026</title>
+  <meta name="description" content="Comparador 2023-2026 sobre qué cambió y qué no después de la derogación de la Ley de Alquileres, según los 388 encuestados del 7mo Sondeo de alquileres del Observatorio Data Encuentro (ciudad de Santa Fe). Prototipo de divulgación no oficial.">
+  <meta name="theme-color" content="#b41c20">
+  <!-- Sin ícono propio: evita que el navegador pida /favicon.ico a la raíz del dominio (404 al publicar en una subcarpeta). -->
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#comparador">Ir al comparador</a>
+
+  <p class="franja-proto">
+    <strong>Prototipo de divulgación no oficial</strong>
+    <span>Datos: <span data-dato="ficha.titulo"></span>, <span data-dato="ficha.fuente"></span></span>
+  </p>
+
+  <header class="tope">
+    <p class="miga" aria-label="Data Encuentro, alquileres, con ley y sin ley">/ DATA ENCUENTRO / ALQUILERES / CON LEY · SIN LEY /</p>
+    <!-- TODO: URL pública del PDF -->
+    <a class="enlace-pdf" href="#">Reporte completo (PDF)</a>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== APERTURA ===================== -->
+    <section class="apertura" aria-labelledby="titulo-pagina">
+      <div class="par par--fijo apertura-titulo">
+        <div class="par-caja">
+          <p class="ap-anio l23" aria-hidden="true">2023</p>
+          <p class="ap-anio l26" aria-hidden="true">2026</p>
+          <h1 id="titulo-pagina" class="ap-h1">
+            <span class="ap-palabra l23">Con ley</span><span class="solo-lector"> / </span><span class="ap-palabra l26">Sin ley</span>
+          </h1>
+          <p class="ap-rot l23">Sondeo 2023<br>Ley de Alquileres vigente</p>
+          <p class="ap-rot l26">Sondeo 2026<br>Ley de Alquileres derogada</p>
+        </div>
+        <p class="costura-rotulo" aria-hidden="true"><span>Diciembre 2023 · DNU 70/2023</span></p>
+      </div>
+
+      <div class="par apertura-contexto">
+        <div class="par-caja">
+          <div class="lado l23">
+            <p class="rot">Antes de la derogación</p>
+            <div id="contexto-23" class="ap-texto"></div>
+          </div>
+          <div class="lado l26">
+            <p class="rot">Después de la derogación</p>
+            <div id="contexto-26" class="ap-texto"></div>
+            <p class="ap-texto">El <span data-dato="ficha.titulo"></span>, relevado de <span data-dato="ficha.relevamiento"></span>, es el primero de la serie posterior a la derogación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LA PREGUNTA ===================== -->
+    <section class="pregunta" aria-labelledby="titulo-pregunta">
+      <div class="caja">
+        <p class="rot rot--claro">La pregunta que se hace el reporte</p>
+        <h2 id="titulo-pregunta" class="pregunta-h">¿Los inquilinos la extrañan?</h2>
+        <p class="pregunta-p">Esta página no contesta por sí o por no. Ordena lo que publica el reporte en tres partes: lo que cambió entre el sondeo 2023 y el de 2026, lo que quedó igual y lo que dicen quienes respondieron.</p>
+        <nav class="indice" aria-label="Secciones">
+          <ol>
+            <li><a href="#cambio"><span>01</span> Lo que cambió</a></li>
+            <li><a href="#no-cambio"><span>02</span> Lo que no cambió</a></li>
+            <li><a href="#detalle"><span>03</span> El 2026 en detalle</a></li>
+            <li><a href="#voces"><span>04</span> Las tres voces</a></li>
+            <li><a href="#balance"><span>05</span> Balance</a></li>
+            <li><a href="#ficha"><span>06</span> Ficha y límites</a></li>
+          </ol>
+        </nav>
+        <p class="pregunta-ficha">
+          <span data-dato="ficha.casos"></span> encuestados · relevamiento: <span data-dato="ficha.relevamiento"></span> · muestra no probabilística · ciudad de Santa Fe
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== COMPARADOR ===================== -->
+    <section id="comparador" class="comparador" aria-labelledby="titulo-comparador">
+      <div class="par comparador-intro">
+        <div class="par-caja">
+          <div class="lado l23">
+            <p class="rot">El comparador</p>
+            <h2 id="titulo-comparador" class="h-seccion">2023 a la izquierda, 2026 a la derecha</h2>
+            <p class="bajada">Cada fila es un tema que el reporte compara entre los dos sondeos. Son <span data-cuenta="comparacion2023"></span> filas, y son las únicas comparaciones con 2023 que publica el reporte 2026.</p>
+          </div>
+          <div class="lado l26">
+            <p class="rot">Cómo leerlo</p>
+            <ul class="clave">
+              <li><span class="punto p23" aria-hidden="true"></span> Círculo vacío: sondeo 2023, con la ley vigente.</li>
+              <li><span class="punto p26" aria-hidden="true"></span> Círculo lleno: sondeo 2026, con la ley derogada.</li>
+              <li><span class="clave-costura" aria-hidden="true"></span> Línea roja: diciembre de 2023, derogación por DNU 70/2023.</li>
+            </ul>
+            <p class="nota solo-angosto">En pantallas angostas, las filas con texto largo se apilan: 2023 arriba, 2026 abajo, con la línea roja entre los dos.</p>
+            <p class="nota">La página compara un antes y un después. No atribuye causas: donde el reporte sugiere una relación con la derogación, se cita con sus palabras. Las dos mediciones describen a quienes respondieron cada sondeo; la muestra no es probabilística. Las diferencias en puntos porcentuales son elaboración propia sobre el reporte.</p>
+            <p class="ir-ficha"><a class="enlace-txt" href="#ficha">Ver ficha y límites</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="par par--fijo columnas" aria-hidden="true">
+        <div class="par-caja">
+          <p class="col l23"><b>2023</b><span>con ley</span></p>
+          <p class="col l26"><b>2026</b><span>sin ley</span></p>
+        </div>
+      </div>
+
+      <div id="cambio" class="bloque">
+        <div class="bloque-banda">
+          <div class="caja">
+            <h3 class="bloque-h"><span class="bloque-n">01</span> Lo que cambió</h3>
+            <p class="bloque-cuenta"><span data-cuenta-cambio="cambió"></span> comparaciones</p>
+          </div>
+        </div>
+        <div id="filas-cambio"></div>
+      </div>
+
+      <div id="no-cambio" class="bloque bloque--igual">
+        <div class="bloque-banda">
+          <div class="caja">
+            <h3 class="bloque-h"><span class="bloque-n">02</span> Lo que no cambió</h3>
+            <p class="bloque-cuenta"><span data-cuenta-cambio="no cambió"></span> comparaciones</p>
+          </div>
+        </div>
+        <div id="filas-igual"></div>
+
+        <div class="par ranking">
+          <div class="par-caja">
+            <div class="lado l23">
+              <p class="rot">2023 · sin ranking publicado</p>
+              <p class="bajada">Para 2023, el reporte 2026 no publica los porcentajes de este ranking, salvo el de «poca oferta» (<span id="ranking-oferta-23"></span>). Por eso de este lado no hay barras.</p>
+            </div>
+            <div class="lado l26">
+              <h4 class="graf-h">Principal problema señalado, sondeo 2026</h4>
+              <p class="graf-sub">Porcentaje de los encuestados. Resaltados: los tres que el reporte ubica igual que en 2023.</p>
+              <div id="graf-problemas"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabla-par">
+        <div class="caja">
+          <details class="tabla-eq">
+            <summary>Ver el comparador como tabla</summary>
+            <div class="tabla-scroll" tabindex="0" role="region" aria-label="Comparador 2023 y 2026 en formato de tabla">
+              <table id="tabla-comparador"></table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2026 EN DETALLE ===================== -->
+    <section id="detalle" class="detalle" aria-labelledby="titulo-detalle">
+      <div class="par par--tramado">
+        <div class="par-caja">
+          <div class="lado l23">
+            <div class="detalle-fijo">
+              <p class="rot"><span class="bloque-n">03</span> Solo 2026</p>
+              <h2 id="titulo-detalle" class="h-seccion">El 2026 en detalle</h2>
+              <p class="bajada">Tres preguntas del sondeo 2026 sobre el contrato: cada cuánto se actualiza el alquiler, con qué índice y por cuánto tiempo se firma.</p>
+              <p class="vacio">2023 · sin dato publicado<br><span>El reporte 2026 no publica el par de 2023 para ninguna de las tres. Acá no hay comparación: esta columna queda vacía.</span></p>
+            </div>
+          </div>
+          <div class="lado l26">
+            <article class="graf" aria-labelledby="graf-frec-h">
+              <h3 id="graf-frec-h" class="graf-h">Cada cuánto se actualiza el alquiler</h3>
+              <div id="graf-frecuencia-heroe"></div>
+              <div id="graf-frecuencia"></div>
+            </article>
+            <article class="graf" aria-labelledby="graf-ind-h">
+              <h3 id="graf-ind-h" class="graf-h">Con qué índice se actualiza</h3>
+              <p class="graf-sub">Porcentaje de los encuestados, sondeo 2026.</p>
+              <div id="graf-indice"></div>
+              <p class="nota">IPC: Índice de Precios al Consumidor. ICL: Índice para Contratos de Locación.</p>
+            </article>
+            <article class="graf" aria-labelledby="graf-plazo-h">
+              <h3 id="graf-plazo-h" class="graf-h">Por cuánto tiempo se firma el contrato</h3>
+              <p class="graf-sub">Porcentaje de los encuestados, sondeo 2026.</p>
+              <div id="graf-plazo"></div>
+            </article>
+            <p class="nota nota--escala">Las barras de estos tres gráficos usan la misma escala, de 0 a <span id="escala-detalle"></span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LAS TRES VOCES ===================== -->
+    <section id="voces" class="voces" aria-labelledby="titulo-voces">
+      <div class="caja">
+        <p class="rot"><span class="bloque-n">04</span> Qué dicen los encuestados</p>
+        <h2 id="titulo-voces" class="h-seccion h-seccion--xl">Las tres voces</h2>
+        <p class="bajada bajada--ancha">El sondeo 2026 preguntó cómo es alquilar después de la derogación de la ley. No hay una sola respuesta: hay tres, de tamaños distintos, y cada una tiene sus razones.</p>
+        <div id="voces-barra"></div>
+        <p class="nota" id="voces-nota"></p>
+      </div>
+      <div id="voces-lista"></div>
+    </section>
+
+    <!-- ===================== BALANCE ===================== -->
+    <section id="balance" class="balance" aria-labelledby="titulo-balance">
+      <div class="caja">
+        <p class="rot rot--claro"><span class="bloque-n">05</span> Balance</p>
+        <h2 id="titulo-balance" class="h-seccion h-seccion--xl">Qué concluye el reporte</h2>
+        <p class="bajada bajada--ancha">Las conclusiones del reporte, en su orden y sin agregados. Van en tamaño mayor las dos que hablan de la ley.</p>
+        <ol id="conclusiones" class="conclusiones"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== FICHA Y LÍMITES ===================== -->
+    <section id="ficha" class="ficha" aria-labelledby="titulo-ficha">
+      <div class="caja ficha-caja">
+        <div class="ficha-cab">
+          <p class="rot"><span class="bloque-n">06</span> Ficha y límites</p>
+          <h2 id="titulo-ficha" class="h-seccion">Cómo leer estos datos</h2>
+        </div>
+
+        <aside class="limites" aria-labelledby="titulo-limites">
+          <h3 id="titulo-limites" class="limites-h">Límites de esta comparación</h3>
+          <ul id="limites-lista" class="limites-lista"></ul>
+        </aside>
+
+        <div class="ficha-datos">
+          <h3 class="graf-h">Ficha metodológica</h3>
+          <dl id="ficha-dl" class="ficha-dl"></dl>
+          <p class="ficha-pdf">
+            <!-- TODO: URL pública del PDF -->
+            <a class="enlace-pdf" href="#">Reporte completo (PDF)</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="caja">
+      <p class="miga">/ DATA ENCUENTRO / ALQUILERES / CON LEY · SIN LEY /</p>
+      <p>Prototipo de divulgación no oficial. Todas las cifras provienen del <span data-dato="ficha.titulo"></span>, <span data-dato="ficha.edicion"></span>, <span data-dato="ficha.fuente"></span>.</p>
+      <p class="pie-enlaces"><a class="enlace-txt" href="../index.html">Ver las siete versiones</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="sin-js">Esta página arma los gráficos y las cifras con JavaScript a partir de un único archivo de datos. Activá JavaScript para verla completa.</p>
+  </noscript>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
