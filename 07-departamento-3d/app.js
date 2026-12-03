@@ -270,13 +270,15 @@
       new T.MeshBasicMaterial({ color: COL.celeste, transparent: true, opacity: 0.4, depthWrite: false }));
 
     // marco y hoja de la puerta de entrada
-    bloque(mundo, [PUERTA[0] - 0.06, PUERTA[0], 0, 2.06, 2.74, 2.86], mat('tinta'), false);
-    bloque(mundo, [PUERTA[1], PUERTA[1] + 0.06, 0, 2.06, 2.74, 2.86], mat('tinta'), false);
-    bloque(mundo, [PUERTA[0] - 0.06, PUERTA[1] + 0.06, 2.0, 2.06, 2.74, 2.86], mat('tinta'), false);
+    // El marco envuelve la punta del muro y sobresale 2 cm por cada cara y 1 cm hacia el vano:
+    // si compartiera caras con el muro, las dos superficies se pelearían la profundidad y la puerta "vibraría".
+    bloque(mundo, [PUERTA[0] - 0.07, PUERTA[0] + 0.01, 0, 2.0, 2.72, 2.88], mat('tinta'), false);
+    bloque(mundo, [PUERTA[1] - 0.01, PUERTA[1] + 0.07, 0, 2.0, 2.72, 2.88], mat('tinta'), false);
+    bloque(mundo, [PUERTA[0] - 0.07, PUERTA[1] + 0.07, 2.0, 2.06, 2.72, 2.88], mat('tinta'), false);
     var pivote = new T.Group();
     pivote.position.set(PUERTA[0], 0, 2.8);
     mundo.add(pivote);
-    bloque(pivote, [0, 1.0, 0.02, 2.0, -0.03, 0.03], mat('verde'));
+    bloque(pivote, [0.012, 0.988, 0.02, 1.995, -0.03, 0.03], mat('verde'));
     bloque(pivote, [0.8, 0.9, 0.96, 1.04, 0.03, 0.08], mat('tinta'), false);
     var candados = [1.6, 1.05, 0.5].map(function (y, i) {
       var g = candado(pivote, 0.42, y, 0.08);
