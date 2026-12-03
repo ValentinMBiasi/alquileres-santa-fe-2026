@@ -760,7 +760,20 @@
         pedir();
       });
     }
+    // Titular de portada: "2 ambientes" ocupa justo el ancho de la columna, con cualquier tipografía.
+    var titEje = $('.tit__eje');
+    function ajustarTitular() {
+      if (!titEje) return;
+      titEje.style.fontSize = '';
+      var caja = titEje.parentNode.clientWidth, ancho = titEje.offsetWidth;
+      if (!caja || !ancho) return;
+      var base = parseFloat(window.getComputedStyle(titEje).fontSize) || 0;
+      if (base) titEje.style.fontSize = (base * caja / ancho * 0.995).toFixed(2) + 'px';
+    }
+    ajustarTitular();
+
     function alRedimensionar() {
+      ajustarTitular();
       reservarLeyenda();
       if (escena3d) escena3d.medida();
       sucio = true;

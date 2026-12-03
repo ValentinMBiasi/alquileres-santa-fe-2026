@@ -181,6 +181,22 @@ h1, h2 {
 h1 { font-size: clamp(3rem, 5.4vw, 5rem); line-height: .92; }
 h2 { font-size: clamp(2.1rem, 3.3vw, 3rem); line-height: 1; }
 
+/* Titular de portada: una entrada chica y "2 ambientes" a todo el ancho de la columna.
+   Los tamaños van en cqw (ancho del propio titular); app.js afina el renglón grande para que calce justo. */
+.tit { container-type: inline-size; }
+.tit__pre {
+  display: block;
+  font-size: 1.6rem; font-size: 5.6cqw;
+  font-weight: 600; letter-spacing: .03em; line-height: 1;
+  margin-bottom: .2rem; margin-bottom: .9cqw;
+}
+.tit__eje {
+  display: block; width: max-content; white-space: nowrap;
+  font-size: 4.6rem; font-size: 18.6cqw;
+  line-height: .86;
+}
+.tit__num { color: var(--rojo); }
+
 .bajada { font-size: 1.25rem; line-height: 1.4; }
 
 .dato { margin-top: 1.4rem; }
