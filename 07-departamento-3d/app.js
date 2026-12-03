@@ -453,8 +453,11 @@
       cam.lookAt(c[0], c[1], c[2]);
     }
 
+    var anchoAct = 0, altoAct = 0;
     function medida() {
       var w = cont.clientWidth || 1, h = cont.clientHeight || 1;
+      if (w === anchoAct && h === altoAct) return;   // cambiar el tamaño vacía el lienzo: solo si de verdad cambió
+      anchoAct = w; altoAct = h;
       renderer.setSize(w, h, false);
       cam.aspect = w / h;
       cam.updateProjectionMatrix();
@@ -662,6 +665,29 @@
 
     var pObj = 0, pVis = 0, iAct = -1, raf = 0, ultimoT = 0, visible = true, sucio = true, medirPend = false;
 
+    // La leyenda cambia de largo en cada lámina (la de los tramos ocupa más renglones). Si su alto variara,
+    // el lienzo 3D cambiaría de tamaño en plena transición y la escena daría un tirón. Se reserva el alto mayor.
+    var anchoLeyenda = -1;
+    function reservarLeyenda() {
+      if (!D || !leyenda) return;
+      var w = leyenda.clientWidth;
+      if (w === anchoLeyenda) return;
+      anchoLeyenda = w;
+      var actual = leyenda.innerHTML, max = 0;
+      leyenda.style.minHeight = '';
+      LEYENDAS.forEach(function (f) {
+        leyenda.innerHTML = f();
+        max = Math.max(max, leyenda.offsetHeight);
+      });
+      leyenda.innerHTML = actual;
+      leyenda.style.minHeight = max + 'px';
+    }
+    reservarLeyenda();
+    if (doc.fonts && doc.fonts.ready) {
+      // con la tipografía definitiva los renglones pueden cortar distinto
+      doc.fonts.ready.then(function () { anchoLeyenda = -1; alRedimensionar(); });
+    }
+
     function refY() {
       var vh = window.innerHeight;
       var arriba = (mqMovil.matches ? escena : barra).getBoundingClientRect().bottom;
@@ -735,6 +761,7 @@
       });
     }
     function alRedimensionar() {
+      reservarLeyenda();
       if (escena3d) escena3d.medida();
       sucio = true;
       alMover();

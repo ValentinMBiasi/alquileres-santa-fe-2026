@@ -133,7 +133,7 @@ strong { font-weight: 700; }
   opacity: .85;
 }
 .leyenda {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem .9rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .1rem .9rem;
   font-family: var(--f-mono); font-size: .8125rem; line-height: 1.35;
 }
 .chip { display: inline-flex; align-items: baseline; gap: .35rem; }
