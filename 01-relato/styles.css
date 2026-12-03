@@ -903,3 +903,7 @@ p.lista-tit { margin-top: 22px; text-transform: uppercase; letter-spacing: .05em
   .relato { display: block; }
   .paso { min-height: 0; opacity: 1 !important; page-break-inside: avoid; }
 }
+
+/* Rótulo superior: enlace de vuelta a la portada con las siete versiones */
+.volver { color: inherit; text-decoration: none; display: inline-block; padding-block: .7rem; margin-block: -.7rem; }
+.volver:hover { text-decoration: underline; text-underline-offset: .25em; }

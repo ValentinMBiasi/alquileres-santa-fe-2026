@@ -310,3 +310,7 @@ h2 { font-size: clamp(2.1rem, 3.3vw, 3rem); line-height: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Rótulo superior: enlace de vuelta a la portada con las siete versiones */
+.volver { color: inherit; text-decoration: none; display: inline-block; padding-block: .7rem; margin-block: -.7rem; }
+.volver:hover { text-decoration: underline; text-underline-offset: .25em; }
